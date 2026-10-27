@@ -15,6 +15,54 @@ import {
 import { RetainedTabPanels } from './RetainedTabPanels.js';
 import { SplitTree } from './SplitTree.js';
 
+/** A renderer-visible terminal profile, with no executable configuration. */
+export interface TerminalProfileSummary {
+  id: string;
+  label: string;
+  description?: string;
+  kind:
+    | 'command'
+    | 'local'
+    | 'tmux-control'
+    | 'docker'
+    | 'podman'
+    | 'lima'
+    | 'multipass'
+    | 'kubernetes'
+    | 'wsl'
+    | 'vagrant'
+    | 'ssh'
+    | 'tmux'
+    | 'ssh-tmux';
+}
+
+interface TerminalTargetSummary {
+  id: string;
+  profileId: string;
+  label: string;
+  state: 'available' | 'unavailable' | 'timed-out';
+  purpose?: 'destination' | 'new' | 'running';
+}
+
+export interface TerminalDiscovery {
+  generation: number;
+  targets: TerminalTargetSummary[];
+}
+
+export interface TerminalLaunchRequest {
+  profileId: string;
+  targetId?: string;
+  cwd?: string;
+  cols: number;
+  rows: number;
+}
+
+export interface TerminalLaunchResult {
+  sessionId: string;
+  label: string;
+  canRunInBackground: boolean;
+}
+
 interface TerminalTabsCommonProps {
   activeId: string;
   emulator?: TerminalEmulatorKind;

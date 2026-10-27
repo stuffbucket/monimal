@@ -1,4 +1,4 @@
-import type { SpatialCanvasCursorState } from "@maximal/maximal-electron/renderer"
+import type { SpatialCanvasCursorState } from "@maximal/maximal-design-system"
 
 import { Awareness } from "y-protocols/awareness"
 import * as Y from "yjs"

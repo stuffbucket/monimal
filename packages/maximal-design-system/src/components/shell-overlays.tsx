@@ -1,7 +1,7 @@
-import { Popover } from '@base-ui/react/popover'
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
+import { BasePopover as Popover } from '../primitives/base-ui'
 import {
   AiIcon,
   BellIcon,

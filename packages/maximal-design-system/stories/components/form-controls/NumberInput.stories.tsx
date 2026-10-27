@@ -6,7 +6,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { NumberInput } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/NumberInput',
+  title: 'Design System/Components/NumberInput',
   component: NumberInput,
   globals: { shell: 'design-system' },
   args: {

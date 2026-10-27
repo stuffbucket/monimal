@@ -1,4 +1,4 @@
-import { SpatialCanvasCommentComposer } from "@maximal/maximal-electron/renderer"
+import { SpatialCanvasCommentComposer } from "@maximal/maximal-design-system"
 
 export interface ProjectMapCommentDraft {
   x: number

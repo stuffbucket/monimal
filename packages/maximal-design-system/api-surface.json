@@ -220,7 +220,7 @@
     {
       "name": "Checkbox",
       "declarations": [
-        "({ label, className, ...props }: CheckboxProps): import(\"react\").JSX.Element"
+        "({ label, className, indeterminate, ...props }: CheckboxProps): import(\"react\").JSX.Element"
       ]
     },
     {
@@ -754,7 +754,7 @@
     {
       "name": "MenuRoot",
       "declarations": [
-        "({ trigger, children, align, side, sideOffset, container, popupProps, ...props }: MenuRootProps): import(\"react\").JSX.Element"
+        "({ trigger, children, align, side, sideOffset, container, popupProps, loopFocus, ...props }: MenuRootProps): import(\"react\").JSX.Element"
       ]
     },
     {
@@ -832,7 +832,7 @@
     {
       "name": "NumberInputProps",
       "declarations": [
-        "export interface NumberInputProps extends Omit< ComponentPropsWithRef<typeof NumberField.Root>, 'children' | 'className' | 'onValueCommitted' > { label: ReactNode onCommit?: (value: number | null) => void className?: string inputProps?: ComponentPropsWithRef<typeof NumberField.Input> & DataAttributes }"
+        "export interface NumberInputProps extends Omit< ComponentPropsWithRef<typeof BaseNumberField.Root>, 'children' | 'className' | 'onValueCommitted' > { label: ReactNode onCommit?: (value: number | null) => void className?: string inputProps?: ComponentPropsWithRef<typeof BaseNumberField.Input> & DataAttributes }"
       ]
     },
     {
@@ -1250,12 +1250,6 @@
       ]
     },
     {
-      "name": "Slide",
-      "declarations": [
-        "({ label, className, ...props }: SliderProps) => import(\"react\").JSX.Element"
-      ]
-    },
-    {
       "name": "Slider",
       "declarations": [
         "({ label, className, ...props }: SliderProps): import(\"react\").JSX.Element"
@@ -1265,6 +1259,252 @@
       "name": "SliderProps",
       "declarations": [
         "export interface SliderProps extends Omit<ComponentPropsWithRef<typeof BaseSlider.Root<number>>, 'children' | 'className'> { label: ReactNode className?: string }"
+      ]
+    },
+    {
+      "name": "SPATIAL_CANVAS_CURSORS",
+      "declarations": [
+        "{ readonly select: \"default\"; readonly pan: \"grab\"; readonly panning: \"grabbing\"; readonly crosshair: \"crosshair\"; readonly text: \"text\"; readonly resizeColumn: \"col-resize\"; readonly resizeRow: \"row-resize\"; readonly resizeNorthwestSoutheast: \"nwse-resize\"; readonly resizeNortheastSouthwest: \"nesw-resize\"; readonly move: \"move\"; readonly unavailable: \"not-allowed\"; readonly action: \"pointer\"; }"
+      ]
+    },
+    {
+      "name": "SpatialCanvas",
+      "declarations": [
+        "({ children, className, ...props }: SpatialCanvasProps): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasAvatar",
+      "declarations": [
+        "({ initials, color, title, }: { initials: string; color: string; title: string; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentAnchor",
+      "declarations": [
+        "({ x, y, color, }: Positioned & { color: string; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentComposer",
+      "declarations": [
+        "({ x, y, value, onChange, onInsertEmoji, onInsertMention, onSubmit, onCancel, color, }: { x: number; y: number; value: string; onChange: (value: string) => void; onInsertEmoji: () => void; onInsertMention: () => void; onSubmit: () => void; onCancel: () => void; color: string; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentCursor",
+      "declarations": [
+        "({ x, y, color, }: Positioned & { color: string; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentEntry",
+      "declarations": [
+        "export interface SpatialCanvasCommentEntry { id: string initials: string author: string body: string timestamp: string color?: string }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentPin",
+      "declarations": [
+        "({ x, y, label, selected, children, onClick, }: Positioned & { label: string; selected?: boolean; children: ReactNode; onClick: () => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentThread",
+      "declarations": [
+        "({ initials, author, body, timestamp, replyCount, resolved, selected, onSelect, onToggleResolved, onDelete, }: { initials: string; author: string; body: string; timestamp: string; replyCount?: number; resolved: boolean; selected: boolean; onSelect: () => void; onToggleResolved: () => void; onDelete: () => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCommentThreadCard",
+      "declarations": [
+        "({ x, y, side, vertical, comment, replies, resolved, reply, replyInitials, onReplyChange, onSubmitReply, onToggleResolved, onDelete, onClose, }: { x: number; y: number; side: \"left\" | \"right\"; vertical: \"above\" | \"below\"; comment: SpatialCanvasCommentEntry; replies: ReadonlyArray<SpatialCanvasCommentEntry>; resolved: boolean; reply: string; replyInitials: string; onReplyChange: (value: string) => void; onSubmitReply: () => void; onToggleResolved: () => void; onDelete: () => void; onClose: () => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasConnectorLayer",
+      "declarations": [
+        "({ lines, }: { lines: ReadonlyArray<SpatialCanvasLine>; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasControlGroup",
+      "declarations": [
+        "({ label, children, }: { label: string; children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCorner",
+      "declarations": [
+        "({ children }: { children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCursor",
+      "declarations": [
+        "({ x, y, color, children, state, }: Positioned & { color: string; children?: ReactNode; state?: SpatialCanvasCursorState; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCursorGlyph",
+      "declarations": [
+        "({ state, }: { state: SpatialCanvasCursorState; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasCursorState",
+      "declarations": [
+        "export type SpatialCanvasCursorState = | keyof typeof SPATIAL_CANVAS_CURSORS | 'comment' | 'chat'"
+      ]
+    },
+    {
+      "name": "SpatialCanvasFloatingPanel",
+      "declarations": [
+        "({ label, children, }: { label: string; children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasGridCamera",
+      "declarations": [
+        "export interface SpatialCanvasGridCamera extends Positioned { zoom: number }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasHeaderAction",
+      "declarations": [
+        "import(\"react\").ForwardRefExoticComponent<{ kind: SpatialCanvasHeaderActionKind; label: string; active?: boolean; className?: string; } & Omit<Omit<import(\"react\").DetailedHTMLProps<import(\"react\").ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, \"ref\">, \"children\" | \"className\" | \"aria-label\"> & import(\"react\").RefAttributes<HTMLButtonElement>>"
+      ]
+    },
+    {
+      "name": "SpatialCanvasHeaderActionKind",
+      "declarations": [
+        "export type SpatialCanvasHeaderActionKind = | 'menu' | 'comments' | 'chat' | 'share' | 'search'"
+      ]
+    },
+    {
+      "name": "SpatialCanvasItem",
+      "declarations": [
+        "({ kind, label, selected, connectionMode, onPointerDown, ...bounds }: Sized & { kind: \"sticky\" | \"shape\" | \"section\"; label: string; selected: boolean; connectionMode?: boolean; onPointerDown: PointerEventHandler<HTMLButtonElement>; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasLine",
+      "declarations": [
+        "export interface SpatialCanvasLine { id: string x1: number y1: number x2: number y2: number }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasMarquee",
+      "declarations": [
+        "(bounds: Sized): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasPage",
+      "declarations": [
+        "export interface SpatialCanvasPage { id: string name: string }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasPages",
+      "declarations": [
+        "({ projectName, onProjectRename, pages, activePageId, panelId, onPageChange, onAddPage, onPageRename, onPageMove, }: { projectName?: string; onProjectRename?: (name: string) => void; pages: ReadonlyArray<SpatialCanvasPage>; activePageId: string; panelId: string; onPageChange: (pageId: string) => void; onAddPage: () => void; onPageRename?: (pageId: string, name: string) => void; onPageMove?: (pageId: string, targetPageId: string) => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasPanelHeader",
+      "declarations": [
+        "({ children, }: { children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasPresence",
+      "declarations": [
+        "({ children }: { children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasProjectCard",
+      "declarations": [
+        "({ x, y, width, height, selected, connectionMode, disabled, kind, title, description, meta, onPointerDown, onDoubleClick, }: Sized & { selected: boolean; connectionMode?: boolean; disabled?: boolean; kind: string; title: string; description: string; meta?: string; onPointerDown: PointerEventHandler<HTMLButtonElement>; onDoubleClick: () => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasProps",
+      "declarations": [
+        "export interface SpatialCanvasProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'className'>, DataAttributes { children: ReactNode className?: string }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasScene",
+      "declarations": [
+        "({ x, y, zoom, children, }: Positioned & { zoom: number; children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasSearchResult",
+      "declarations": [
+        "({ title, description, disabled, onSelect, }: { title: string; description: string; disabled?: boolean; onSelect: () => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasSearchResults",
+      "declarations": [
+        "({ children, emptyMessage, }: { children: ReactNode; emptyMessage: string; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasSidePanel",
+      "declarations": [
+        "({ label, title, onClose, children, footer, header, edge, }: { label: string; title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; header?: ReactNode; edge?: boolean; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasSurface",
+      "declarations": [
+        "({ open, onOpenChange, title, description, children, embedded, container, className, ...props }: SpatialCanvasSurfaceProps): import(\"react\").JSX.Element | null"
+      ]
+    },
+    {
+      "name": "SpatialCanvasSurfaceProps",
+      "declarations": [
+        "export interface SpatialCanvasSurfaceProps extends Omit< ComponentPropsWithoutRef<'section'>, 'aria-description' | 'aria-label' | 'children' | 'title' >, DataAttributes { open: boolean onOpenChange: (open: boolean) => void title: string description: string children: ReactNode embedded?: boolean container?: DialogPortalContainer }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasToolButton",
+      "declarations": [
+        "({ tool, label, shortcut, active, onClick, }: { tool: SpatialCanvasToolKind; label: string; shortcut: string; active: boolean; onClick: () => void; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasToolKind",
+      "declarations": [
+        "export type SpatialCanvasToolKind = | 'select' | 'hand' | 'sticky' | 'shape' | 'section' | 'connector' | 'comment'"
+      ]
+    },
+    {
+      "name": "SpatialCanvasTopBar",
+      "declarations": [
+        "({ children }: { children: ReactNode; }): import(\"react\").JSX.Element"
+      ]
+    },
+    {
+      "name": "SpatialCanvasViewport",
+      "declarations": [
+        "import(\"react\").ForwardRefExoticComponent<Omit<import(\"react\").DetailedHTMLProps<import(\"react\").HTMLAttributes<HTMLDivElement>, HTMLDivElement>, \"ref\"> & { tool: string; gridCamera?: SpatialCanvasGridCamera; camera?: SpatialCanvasGridCamera; } & import(\"react\").RefAttributes<HTMLDivElement>>"
+      ]
+    },
+    {
+      "name": "SpatialCanvasViewportProps",
+      "declarations": [
+        "export type SpatialCanvasViewportProps = ComponentPropsWithoutRef<'div'> & { tool: string gridCamera?: SpatialCanvasGridCamera camera?: SpatialCanvasGridCamera }"
+      ]
+    },
+    {
+      "name": "SpatialCanvasZoomControls",
+      "declarations": [
+        "({ zoom, onZoomOut, onReset, onZoomIn, }: { zoom: number; onZoomOut: () => void; onReset: () => void; onZoomIn: () => void; }): import(\"react\").JSX.Element"
       ]
     },
     {

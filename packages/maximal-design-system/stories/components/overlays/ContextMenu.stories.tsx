@@ -5,9 +5,14 @@ import '@maximal/maximal-design-system/styles.css'
 import { ContextMenu } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/ContextMenu',
+  title: 'Design System/Components/ContextMenu',
   component: ContextMenu,
   globals: { shell: 'design-system' },
+  parameters: {
+    docs: {
+      story: { inline: false, height: '220px' },
+    },
+  },
 } satisfies Meta<typeof ContextMenu>
 
 export default meta
@@ -29,6 +34,9 @@ const surface = (
 )
 
 export const Default: Story = {
+  parameters: {
+    docs: { story: { inline: true } },
+  },
   args: {
     children: surface,
     items: [

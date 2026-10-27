@@ -5,7 +5,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Field } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Field',
+  title: 'Design System/Components/Field',
   component: Field,
   globals: { shell: 'design-system' },
   args: {

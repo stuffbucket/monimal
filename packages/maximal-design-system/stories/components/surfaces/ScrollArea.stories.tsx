@@ -5,7 +5,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { ScrollArea } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/ScrollArea',
+  title: 'Design System/Components/ScrollArea',
   component: ScrollArea,
   globals: { shell: 'design-system' },
   args: {

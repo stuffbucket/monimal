@@ -5,7 +5,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { CopyButton } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/CopyButton',
+  title: 'Design System/Components/CopyButton',
   component: CopyButton,
   globals: { shell: 'design-system' },
   args: {

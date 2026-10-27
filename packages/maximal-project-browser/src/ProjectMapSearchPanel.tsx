@@ -1,10 +1,10 @@
-import { TextInput } from "@maximal/maximal-design-system"
 import {
   SpatialCanvasPanelHeader,
   SpatialCanvasSearchResult,
   SpatialCanvasSearchResults,
   SpatialCanvasSidePanel,
-} from "@maximal/maximal-electron/renderer"
+  TextInput,
+} from "@maximal/maximal-design-system"
 
 import type { ProjectMapProject } from "./model.ts"
 

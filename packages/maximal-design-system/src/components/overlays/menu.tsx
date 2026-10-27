@@ -1,4 +1,3 @@
-import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { Check, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
 import type {
@@ -9,6 +8,7 @@ import type {
   RefObject,
 } from 'react'
 
+import { BaseMenu } from '../../primitives/base-ui'
 import type { DataAttributes } from '../element-attributes'
 import { MenuPopupScrollbar, MenuScrollViewport, mergeRefs } from './menu-scroll'
 

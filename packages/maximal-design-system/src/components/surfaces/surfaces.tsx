@@ -1,11 +1,11 @@
-import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
-import { Avatar as BaseAvatar } from '@base-ui/react/avatar'
-import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
-import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
-import { Separator as BaseSeparator } from '@base-ui/react/separator'
 import { ChevronDown } from 'lucide-react'
 import { useRef, type ComponentPropsWithRef, type ReactNode } from 'react'
 
+import {
+  BaseAccordion,
+  BaseCollapsible,
+  BaseScrollArea,
+} from '../../primitives/base-ui'
 import { Scrollbar, type ScrollbarVisibility } from '../scrollbar'
 
 export interface ScrollAreaProps
@@ -53,34 +53,6 @@ export function ScrollArea({
         </>
       )}
     </BaseScrollArea.Root>
-  )
-}
-
-export interface AvatarProps
-  extends Omit<ComponentPropsWithRef<typeof BaseAvatar.Root>, 'children' | 'className'> {
-  src?: string
-  alt: string
-  fallback?: ReactNode
-  className?: string
-}
-
-export function Avatar({
-  src,
-  alt,
-  fallback,
-  className,
-  ...props
-}: AvatarProps) {
-  return (
-    <BaseAvatar.Root
-      {...props}
-      className={['maximal-avatar', className].filter(Boolean).join(' ')}
-    >
-      <BaseAvatar.Image className="maximal-avatar__image" src={src} alt={alt} />
-      <BaseAvatar.Fallback className="maximal-avatar__fallback">
-        {fallback ?? alt.slice(0, 1).toLocaleUpperCase()}
-      </BaseAvatar.Fallback>
-    </BaseAvatar.Root>
   )
 }
 
@@ -232,43 +204,6 @@ export function Accordion<Value extends string>({
         </BaseAccordion.Item>
       ))}
     </BaseAccordion.Root>
-  )
-}
-
-export interface SeparatorProps
-  extends Omit<ComponentPropsWithRef<typeof BaseSeparator>, 'className'> {
-  className?: string
-}
-
-export function Separator({ className, ...props }: SeparatorProps) {
-  return (
-    <BaseSeparator
-      {...props}
-      className={['maximal-separator', className].filter(Boolean).join(' ')}
-    />
-  )
-}
-
-export interface StatusChipProps
-  extends Omit<ComponentPropsWithRef<'span'>, 'children'> {
-  status: string
-  label: ReactNode
-}
-
-export function StatusChip({
-  status,
-  label,
-  className,
-  ...props
-}: StatusChipProps) {
-  return (
-    <span
-      {...props}
-      className={['maximal-status-chip', className].filter(Boolean).join(' ')}
-      data-status={status}
-    >
-      {label}
-    </span>
   )
 }
 

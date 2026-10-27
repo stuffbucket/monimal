@@ -16,7 +16,7 @@ const fields = (
 )
 
 const meta = {
-  title: 'Components/Fieldset',
+  title: 'Design System/Components/Fieldset',
   component: Fieldset,
   globals: { shell: 'design-system' },
   args: {

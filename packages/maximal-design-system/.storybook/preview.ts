@@ -133,8 +133,17 @@ const preview: Preview = {
       },
     },
     options: {
-      /* Folders and components sort alphabetically; stories keep their authored order within a component. */
-      storySort: { method: 'alphabetical' },
+      /* Design System folders lead in architectural order; stories keep their authored order within each component. */
+      storySort: {
+        method: 'alphabetical',
+        order: [
+          'Design System',
+          ['Foundations', 'Primitives', 'Components', 'Compositions'],
+          'Assistant',
+          'Maximal Settings',
+          'Deprecated',
+        ],
+      },
     },
     layout: 'padded',
     controls: { expanded: true },

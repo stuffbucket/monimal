@@ -5,7 +5,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Card } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Card',
+  title: 'Design System/Components/Card',
   component: Card,
   globals: { shell: 'design-system' },
   args: {

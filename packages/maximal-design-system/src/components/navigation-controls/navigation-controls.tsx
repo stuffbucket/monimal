@@ -1,13 +1,15 @@
-import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { Toggle as BaseToggle } from '@base-ui/react/toggle'
-import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
-import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar'
 import type {
   ComponentPropsWithRef,
   ReactNode,
 } from 'react'
 
-import { Tab } from '../tab'
+import {
+  BaseTabs,
+  BaseToggle,
+  BaseToggleGroup,
+  BaseToolbar,
+} from '../../primitives/base-ui'
+import { Tab } from '../../primitives/tab'
 
 export interface TabsItem<Value extends string = string> {
   value: Value

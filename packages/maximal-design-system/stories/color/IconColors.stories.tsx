@@ -203,8 +203,9 @@ function IconsOnCanvas(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Icon colors',
+  title: 'Design System/Foundations/Icon colors',
   component: BasicIcons,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof BasicIcons>
 

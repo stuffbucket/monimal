@@ -6,7 +6,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Tooltip } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Tooltip',
+  title: 'Design System/Components/Tooltip',
   component: Tooltip,
   globals: { shell: 'design-system' },
 } satisfies Meta<typeof Tooltip>

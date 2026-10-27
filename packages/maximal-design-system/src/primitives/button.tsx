@@ -1,5 +1,6 @@
-import { Button as BaseButton } from '@base-ui/react/button'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
+
+import { BaseButton } from './base-ui'
 
 export type ButtonVariant =
   | 'primary'

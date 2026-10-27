@@ -10,7 +10,7 @@ import {
 } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Toolbar',
+  title: 'Design System/Components/Toolbar',
   component: Toolbar,
   globals: { shell: 'design-system' },
   args: {

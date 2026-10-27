@@ -1,9 +1,3 @@
-import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
-import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { Menubar as BaseMenubar } from '@base-ui/react/menubar'
-import { Popover as BasePopover } from '@base-ui/react/popover'
-import { Toast as BaseToast } from '@base-ui/react/toast'
-import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { ChevronRight, X } from 'lucide-react'
 import { useRef } from 'react'
 import type {
@@ -12,6 +6,14 @@ import type {
   ReactNode,
 } from 'react'
 
+import {
+  BaseContextMenu,
+  BaseMenu,
+  BaseMenubar,
+  BasePopover,
+  BaseToast,
+  BaseTooltip,
+} from '../../primitives/base-ui'
 import type { DataAttributes } from '../element-attributes'
 import { MenuPopupScrollbar, MenuScrollViewport, mergeRefs } from './menu-scroll'
 

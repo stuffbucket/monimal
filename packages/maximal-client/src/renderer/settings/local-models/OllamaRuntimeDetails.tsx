@@ -1,5 +1,9 @@
-import { Property, PropertyList, Select } from "@maximal/maximal-design-system";
-import { CopyButton } from "@maximal/maximal-electron/renderer";
+import {
+  CopyButton,
+  Property,
+  PropertyList,
+  Select,
+} from "@maximal/maximal-design-system";
 
 import { ControlNotes } from "../ControlNotes";
 

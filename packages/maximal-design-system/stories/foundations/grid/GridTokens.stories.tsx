@@ -130,9 +130,8 @@ function GridTokens(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Grid',
-  component: GridTokens,
-  parameters: { layout: 'fullscreen' },
+  title: 'Design System/Foundations/Grid',
+  component: GridTokens,  globals: { shell: 'design-system' },  parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof GridTokens>
 
 export default meta

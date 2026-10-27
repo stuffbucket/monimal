@@ -6,7 +6,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Popover } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Popover',
+  title: 'Design System/Components/Popover',
   component: Popover,
   globals: { shell: 'design-system' },
 } satisfies Meta<typeof Popover>
@@ -47,6 +47,11 @@ export const OpenNonmodal: Story = {
 }
 
 export const OpenModal: Story = {
+  parameters: {
+    docs: {
+      story: { inline: false, height: '240px' },
+    },
+  },
   args: {
     defaultOpen: true,
     modal: true,

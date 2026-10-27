@@ -1,10 +1,11 @@
 .icon-catalog__header {
   display: flex;
-  max-width: 1120px;
+  max-width: 1280px;
+  flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: var(--spacer-4);
-  margin-block-end: var(--spacer-5);
+  margin-block-end: var(--spacer-4);
 }
 
 .icon-catalog__header span {
@@ -15,33 +16,151 @@
   font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.icon-catalog__zoom {
-  display: inline-grid;
-  grid-template-columns: repeat(3, 52px);
+.icon-catalog__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacer-2);
+}
+
+.icon-catalog__zoom,
+.icon-catalog__segmented {
+  display: inline-flex;
   padding: 2px;
   border: 1px solid var(--maximal-color-border-default);
   border-radius: var(--radius-medium);
   background: var(--maximal-color-bg-secondary);
 }
 
-.icon-catalog__zoom button {
+.icon-catalog__zoom button,
+.icon-catalog__segmented button {
   height: var(--height-control-compact);
-  padding: 0;
+  padding-inline: var(--spacer-2);
   border: 0;
   border-radius: calc(var(--radius-medium) - 2px);
   color: var(--maximal-color-text-secondary);
   background: transparent;
   font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
 }
 
-.icon-catalog__zoom button[aria-pressed='true'] {
+.icon-catalog__zoom button[aria-pressed='true'],
+.icon-catalog__segmented button[aria-pressed='true'] {
   color: var(--maximal-color-text-onselected);
   background: var(--maximal-color-bg-selected);
 }
 
+.icon-catalog__toolbar {
+  display: flex;
+  max-width: 1280px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-3);
+  margin-block-end: var(--spacer-4);
+}
+
+.icon-catalog__search {
+  flex: 1 1 280px;
+  max-width: 420px;
+  height: var(--height-row-standard);
+  padding-inline: var(--spacer-3);
+  color: var(--maximal-color-text-default);
+  font: var(--body-medium);
+  background: var(--maximal-color-bg-secondary);
+  border: 1px solid var(--maximal-color-border-default);
+  border-radius: var(--radius-medium);
+}
+
+.icon-catalog__search:focus-visible {
+  outline: var(--border-width-thin) solid var(--maximal-color-border-selected);
+  outline-offset: var(--border-width-thin);
+}
+
+.icon-catalog__status {
+  color: var(--maximal-color-text-secondary);
+  font-size: 12px;
+}
+
+.icon-catalog__grid {
+  display: grid;
+  max-width: 1280px;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: var(--spacer-2);
+}
+
+.icon-catalog__tile {
+  display: flex;
+  min-height: 108px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-2);
+  padding: var(--spacer-3) var(--spacer-2);
+  color: var(--maximal-color-text-default);
+  text-align: center;
+  background: var(--maximal-color-bg-secondary);
+  border: 1px solid var(--maximal-color-border-default);
+  border-radius: var(--radius-large);
+  cursor: pointer;
+}
+
+.icon-catalog__tile:hover {
+  background: var(--maximal-color-bg-hover);
+  border-color: var(--maximal-color-border-strong);
+}
+
+.icon-catalog__tile[data-copied] {
+  border-color: var(--maximal-color-border-selected);
+  background: var(--maximal-color-bg-selected-quiet);
+}
+
+.icon-catalog__tile:focus-visible {
+  outline: var(--border-width-thin) solid var(--maximal-color-border-selected);
+  outline-offset: var(--border-width-thin);
+}
+
+.icon-catalog__glyph-stage {
+  display: flex;
+  min-height: 44px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--maximal-color-icon-default);
+}
+
+.icon-catalog__tile-meta {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  min-width: 0;
+}
+
+.icon-catalog__tile-name {
+  overflow: hidden;
+  color: var(--maximal-color-text-default);
+  font-size: 12px;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-catalog__tile-id {
+  overflow: hidden;
+  color: var(--maximal-color-text-secondary);
+  font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-catalog__tile[data-copied] .icon-catalog__tile-id {
+  color: var(--maximal-color-text-brand);
+}
+
 .icon-catalog__viewport {
-  max-width: 1120px;
-  height: min(72vh, 880px);
+  max-width: 1280px;
+  height: min(78vh, 960px);
   overflow: auto;
   border: 1px solid var(--maximal-color-border-default);
   border-radius: var(--radius-large);

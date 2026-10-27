@@ -4,7 +4,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { WorkspaceShellSpike } from '@maximal/maximal-design-system/compositions'
 
 const meta = {
-  title: 'Spikes/Base UI/Workspace Shell',
+  title: 'Design System/Compositions/Workspace Shell',
   component: WorkspaceShellSpike,
   globals: {
     shell: 'design-system',

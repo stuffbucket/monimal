@@ -6,7 +6,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Slider } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Slider',
+  title: 'Design System/Components/Slider',
   component: Slider,
   globals: { shell: 'design-system' },
   args: {

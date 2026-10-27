@@ -1,4 +1,4 @@
-import { SpatialCanvasCursor } from "@maximal/maximal-electron/renderer"
+import { SpatialCanvasCursor } from "@maximal/maximal-design-system"
 
 import type { ProjectMapPresence } from "./store.ts"
 

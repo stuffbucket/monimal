@@ -328,6 +328,7 @@ const MODEL_CARD_STYLES = `
   color: var(--maximal-color-text-tertiary);
   font-size: var(--shell-text-xs);
   font-weight: var(--shell-weight-md);
+  letter-spacing: var(--shell-tracking-caps);
   text-transform: uppercase;
 }
 

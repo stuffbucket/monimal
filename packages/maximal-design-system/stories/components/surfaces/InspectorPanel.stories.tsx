@@ -4,7 +4,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { InspectorPanel } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/InspectorPanel',
+  title: 'Design System/Components/InspectorPanel',
   component: InspectorPanel,
   globals: { shell: 'design-system' },
   args: {

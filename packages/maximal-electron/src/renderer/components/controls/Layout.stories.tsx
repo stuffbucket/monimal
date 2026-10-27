@@ -4,14 +4,10 @@ import { expect, within } from '@maximal/maximal-storybook/test';
 import type { Meta, StoryObj } from '@maximal/maximal-storybook';
 
 import { Button } from './Button.js';
-import { Field } from './Fields.js';
 import {
   Banner,
   EmptyState,
-  InspectorPanel,
   Note,
-  StatusChip,
-  Toolbar,
   ViewModeSwitch,
   type ViewMode,
 } from './Layout.js';
@@ -92,26 +88,6 @@ export const Failed: Story = {
 /* -------------------------------------------------------------- the others */
 
 /**
- * Five states with no rule mapping any of them.
- *
- * Under the Application stylesheet `controls.css` colours these. Under Package,
- * the only stylesheet a consumer installs, all five draw one neutral fill.
- * `Host mapping` below is the rule that parts them. Issue #182.
- */
-export const Chips: StoryObj = {
-  name: 'StatusChip',
-  render: () => (
-    <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-      <StatusChip status="running" label="Running" />
-      <StatusChip status="blocked" label="Needs approval" />
-      <StatusChip status="done" label="Done" />
-      <StatusChip status="failed" label="Failed" />
-      <StatusChip status="none" label="No status" />
-    </div>
-  ),
-};
-
-/**
  * The same states with the host rule behind them, on both components that carry
  * one. The `play` resolves each token rather than transcribing it, so a palette
  * change cannot leave it passing against a colour nothing draws.
@@ -121,15 +97,14 @@ export const HostMapping: StoryObj = {
   render: () => (
     <div style={{ width: 560, display: 'grid', gap: 'var(--space-3)' }}>
       <HostStyles />
-      <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-        <StatusChip status="running" label="Running" />
-        <StatusChip status="blocked" label="Needs approval" />
-        <StatusChip status="done" label="Done" />
-        <StatusChip status="failed" label="Failed" />
-      </div>
+      <Banner status="done" testId="done-banner">
+        Synchronization completed.
+      </Banner>
       <Banner status="failed" testId="mapped-banner">
         The last save failed.
       </Banner>
+      <Note status="done">Done</Note>
+      <Note status="failed">Failed</Note>
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -140,16 +115,17 @@ export const HostMapping: StoryObj = {
     await expect(danger).not.toBe('');
     await expect(danger).not.toBe(success);
 
-    // The notice takes the mapped text colour.
+    // The notice takes the mapped text colour and fill.
+    const doneBanner = getComputedStyle(canvas.getByTestId('done-banner'));
     const banner = getComputedStyle(canvas.getByTestId('mapped-banner'));
     await expect(banner.color).toBe(danger);
+    await expect(doneBanner.backgroundColor).not.toBe(banner.backgroundColor);
 
-    // And the pills part rather than sharing one fill.
+    // And the notes part according to their status.
     const done = getComputedStyle(canvas.getByText('Done'));
     const failed = getComputedStyle(canvas.getByText('Failed'));
     await expect(done.color).toBe(success);
     await expect(failed.color).toBe(danger);
-    await expect(done.backgroundColor).not.toBe(failed.backgroundColor);
   },
 };
 
@@ -169,44 +145,12 @@ export const Empty: StoryObj = {
   ),
 };
 
-export const ToolbarStory: StoryObj = {
-  name: 'Toolbar',
-  render: function ToolbarRender() {
-    const [mode, setMode] = useState<ViewMode>('grid');
-    return (
-      <div style={{ width: 520, border: '1px solid var(--maximal-color-border-default)' }}>
-        {/* h2 rather than h1: a page has one, and this is not the page. */}
-        <Toolbar title="Library" mode={mode} onModeChange={setMode} as="h2" />
-      </div>
-    );
-  },
-};
-
 export const ModeSwitch: StoryObj = {
   name: 'ViewModeSwitch',
   render: function ModeSwitchRender() {
     const [mode, setMode] = useState<ViewMode>('grid');
     return <ViewModeSwitch mode={mode} onChange={setMode} />;
   },
-};
-
-export const Inspector: StoryObj = {
-  name: 'InspectorPanel',
-  render: () => (
-    <div
-      style={{
-        width: 320,
-        height: 220,
-        display: 'flex',
-        border: '1px solid var(--maximal-color-border-default)',
-      }}
-    >
-      <InspectorPanel title="Properties">
-        <Field label="Name" value="Design system" />
-        <Field label="Author" value="brian" />
-      </InspectorPanel>
-    </div>
-  ),
 };
 
 export const Notes: StoryObj = {

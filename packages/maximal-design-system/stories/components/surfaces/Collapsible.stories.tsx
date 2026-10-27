@@ -5,7 +5,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Collapsible } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Collapsible',
+  title: 'Design System/Components/Collapsible',
   component: Collapsible,
   globals: { shell: 'design-system' },
   args: {

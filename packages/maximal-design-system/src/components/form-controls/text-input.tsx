@@ -1,6 +1,6 @@
-import { Field as BaseField } from '@base-ui/react/field'
-import { Input as BaseInput } from '@base-ui/react/input'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
+
+import { BaseField, BaseInput } from '../../primitives/base-ui'
 
 export interface TextInputProps
   extends Omit<ComponentPropsWithRef<typeof BaseInput>, 'className'> {

@@ -1,7 +1,7 @@
 import {
   SpatialCanvasCommentThreadCard,
   type SpatialCanvasCommentEntry,
-} from "@maximal/maximal-electron/renderer"
+} from "@maximal/maximal-design-system"
 
 import type { ProjectMapComment, SceneItem } from "./model.ts"
 import type { ProjectMapViewer } from "./store.ts"

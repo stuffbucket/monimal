@@ -121,8 +121,9 @@ function ElementBorders(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Border colors',
+  title: 'Design System/Foundations/Border colors',
   component: DefaultBorders,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof DefaultBorders>
 

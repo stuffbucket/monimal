@@ -5,24 +5,29 @@ import { describe, expect, it } from 'vitest'
 
 import { DEFAULT_PALETTE_FIXTURE } from '../color/fixtures'
 import { paletteTokens } from '../color/palette'
+import { SearchIcon } from '../icons'
+import {
+  Avatar,
+  Checkbox,
+  Icon,
+  Radio,
+  Separator,
+  StatusChip,
+  Switch,
+} from '../primitives'
 import {
   Autocomplete,
-  Checkbox,
   Field,
   Fieldset,
   NumberInput,
-  Radio,
   RadioGroup,
   Select,
   Slider,
-  Switch,
   UnitValueInput,
 } from './form-controls'
-import { Icon } from './icon'
 import { Tabs, ToggleGroup, Toolbar, ToolbarButton } from './navigation-controls'
 import {
   Accordion,
-  Avatar,
   Callout,
   Card,
   Collapsible,
@@ -30,10 +35,7 @@ import {
   Property,
   PropertyList,
   ScrollArea,
-  Separator,
-  StatusChip,
 } from './surfaces'
-import { SearchIcon } from '../icons'
 
 describe('form controls', () => {
   it('render Base UI semantics with Maximal classes', () => {

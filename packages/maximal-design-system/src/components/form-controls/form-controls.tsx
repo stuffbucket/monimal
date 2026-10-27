@@ -1,13 +1,3 @@
-import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
-import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
-import { Field as BaseField } from '@base-ui/react/field'
-import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
-import { NumberField } from '@base-ui/react/number-field'
-import { Radio as BaseRadio } from '@base-ui/react/radio'
-import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { Select as BaseSelect } from '@base-ui/react/select'
-import { Slider as BaseSlider } from '@base-ui/react/slider'
-import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { Check, ChevronDown, Minus, Plus } from 'lucide-react'
 import {
   useId,
@@ -17,6 +7,16 @@ import {
   type ReactNode,
 } from 'react'
 
+import {
+  BaseAutocomplete,
+  BaseField,
+  BaseFieldset,
+  BaseNumberField,
+  BaseRadioGroup,
+  BaseSelect,
+  BaseSlider,
+} from '../../primitives/base-ui'
+import { Radio, type RadioOption } from '../../primitives/radio'
 import type { DataAttributes } from '../element-attributes'
 
 export interface SelectOption<Value extends string = string> {
@@ -125,51 +125,6 @@ export function Select<Value extends string>({
   )
 }
 
-export interface CheckboxProps
-  extends Omit<ComponentPropsWithRef<typeof BaseCheckbox.Root>, 'children' | 'className'> {
-  label: ReactNode
-  className?: string
-}
-
-export function Checkbox({ label, className, ...props }: CheckboxProps) {
-  return (
-    <label className={['maximal-choice', className].filter(Boolean).join(' ')}>
-      <BaseCheckbox.Root
-        {...props}
-        className="maximal-checkbox"
-      >
-        <BaseCheckbox.Indicator className="maximal-checkbox__indicator">
-          <Check aria-hidden size={12} />
-        </BaseCheckbox.Indicator>
-      </BaseCheckbox.Root>
-      <span>{label}</span>
-    </label>
-  )
-}
-
-export interface RadioOption<Value extends string = string> {
-  value: Value
-  label: ReactNode
-  disabled?: boolean
-}
-
-export interface RadioProps
-  extends Omit<ComponentPropsWithRef<typeof BaseRadio.Root>, 'children' | 'className'> {
-  label: ReactNode
-  className?: string
-}
-
-export function Radio({ label, className, ...props }: RadioProps) {
-  return (
-    <label className={['maximal-choice', className].filter(Boolean).join(' ')}>
-      <BaseRadio.Root {...props} className="maximal-radio">
-        <BaseRadio.Indicator className="maximal-radio__indicator" />
-      </BaseRadio.Root>
-      <span>{label}</span>
-    </label>
-  )
-}
-
 export interface RadioGroupProps<Value extends string = string>
   extends Omit<ComponentPropsWithRef<typeof BaseRadioGroup<Value>>, 'children' | 'className'> {
   options: readonly RadioOption<Value>[]
@@ -195,23 +150,6 @@ export function RadioGroup<Value extends string>({
         />
       ))}
     </BaseRadioGroup>
-  )
-}
-
-export interface SwitchProps
-  extends Omit<ComponentPropsWithRef<typeof BaseSwitch.Root>, 'children' | 'className'> {
-  label: ReactNode
-  className?: string
-}
-
-export function Switch({ label, className, ...props }: SwitchProps) {
-  return (
-    <label className={['maximal-choice', className].filter(Boolean).join(' ')}>
-      <BaseSwitch.Root {...props} className="maximal-switch">
-        <BaseSwitch.Thumb className="maximal-switch__thumb" />
-      </BaseSwitch.Root>
-      <span>{label}</span>
-    </label>
   )
 }
 
@@ -243,13 +181,13 @@ export function Slider({ label, className, ...props }: SliderProps) {
 
 export interface NumberInputProps
   extends Omit<
-    ComponentPropsWithRef<typeof NumberField.Root>,
+    ComponentPropsWithRef<typeof BaseNumberField.Root>,
     'children' | 'className' | 'onValueCommitted'
   > {
   label: ReactNode
   onCommit?: (value: number | null) => void
   className?: string
-  inputProps?: ComponentPropsWithRef<typeof NumberField.Input> & DataAttributes
+  inputProps?: ComponentPropsWithRef<typeof BaseNumberField.Input> & DataAttributes
 }
 
 export function NumberInput({
@@ -262,7 +200,7 @@ export function NumberInput({
   const labelId = useId()
 
   return (
-    <NumberField.Root
+    <BaseNumberField.Root
       {...props}
       onValueCommitted={(value) => onCommit?.(value)}
       className={['maximal-number-input', className].filter(Boolean).join(' ')}
@@ -270,14 +208,14 @@ export function NumberInput({
       <span className="maximal-field-label" id={labelId}>
         {label}
       </span>
-      <NumberField.Group className="maximal-number-input__group">
-        <NumberField.Decrement
+      <BaseNumberField.Group className="maximal-number-input__group">
+        <BaseNumberField.Decrement
           className="maximal-number-input__stepper"
           aria-label="Decrease value"
         >
           <Minus aria-hidden size={12} />
-        </NumberField.Decrement>
-        <NumberField.Input
+        </BaseNumberField.Decrement>
+        <BaseNumberField.Input
           {...inputProps}
           aria-labelledby={inputProps?.['aria-labelledby'] ?? labelId}
           className={[
@@ -285,14 +223,14 @@ export function NumberInput({
             inputProps?.className,
           ].filter(Boolean).join(' ')}
         />
-        <NumberField.Increment
+        <BaseNumberField.Increment
           className="maximal-number-input__stepper"
           aria-label="Increase value"
         >
           <Plus aria-hidden size={12} />
-        </NumberField.Increment>
-      </NumberField.Group>
-    </NumberField.Root>
+        </BaseNumberField.Increment>
+      </BaseNumberField.Group>
+    </BaseNumberField.Root>
   )
 }
 

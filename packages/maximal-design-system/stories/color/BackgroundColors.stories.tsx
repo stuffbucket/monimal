@@ -228,8 +228,9 @@ function Special(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Background colors',
+  title: 'Design System/Foundations/Background colors',
   component: Hierarchy,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Hierarchy>
 

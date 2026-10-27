@@ -62,16 +62,25 @@ presentation.
 prominent icon size roles; Base UI does not provide an icon primitive.
 These components MUST use the existing Maximal token roles; their component
 styles MUST NOT introduce new design tokens.
-Every styled wrapper under `src/components` MUST have its own matching
-`stories/components` Storybook entry. Its stories MUST expose each meaningful
-state supported by the wrapper API rather than combining unrelated wrappers
-into a showcase. Story files MUST remain outside `src`.
+`src/primitives/base-ui.ts` MUST own the package's `@base-ui/react` imports so
+runtime primitives and components depend on one vendor seam.
+Every styled primitive under `src/primitives` MUST have its own matching
+`stories/primitives` Storybook entry titled `Design System/Primitives/<Name>`,
+and every styled composite wrapper under `src/components` MUST have its own
+matching `stories/components` Storybook entry titled
+`Design System/Components/<Name>`. Foundation and composition stories MUST use
+`Design System/Foundations/<Name>` and `Design System/Compositions/<Name>`.
+Each story entry MUST expose each meaningful state supported by its API rather
+than combining unrelated wrappers into a showcase. Story files MUST remain
+outside `src`.
 Every runtime `index.ts` MUST be a barrel and MUST NOT contain component
-implementations. `src/components/index.ts` MUST remain the package's single
+implementations. `src/primitives/index.ts` MUST remain the package's single
+primitive barrel, `src/components/index.ts` MUST remain the package's single
 component barrel, and the package root MUST re-export the component,
 composition, primitive, and utility barrels.
-Consumers MAY import the same component API from the package root or the
-`@maximal/maximal-design-system/components` subpath.
+Consumers MAY import from the package root or from the
+`@maximal/maximal-design-system/primitives` and
+`@maximal/maximal-design-system/components` subpaths.
 `api-surface.json` MUST record the reviewed public TypeScript API. Package
 builds MUST fail when an export or public signature changes until the baseline
 is deliberately updated with `pnpm api:check --update`.

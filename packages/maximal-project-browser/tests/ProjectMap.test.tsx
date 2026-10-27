@@ -1,4 +1,3 @@
-import { TooltipProvider } from "@maximal/maximal-electron/renderer"
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, expect, it, vi } from "vitest"
@@ -164,36 +163,34 @@ function renderProjectMap(container: HTMLElement, store: ProjectMapStore) {
   root = createRoot(container)
   act(() => {
     root?.render(
-      <TooltipProvider>
-        <ProjectMap
-          projects={[
-            {
-              id: "one",
-              name: "One",
-              path: "/work/one",
-              kind: "repository",
-              available: true,
-              trusted: true,
-            },
-          ]}
-          query=""
-          onQueryChange={vi.fn()}
-          onOpenProject={vi.fn()}
-          onOpenSettings={vi.fn()}
-          onAddFolder={vi.fn()}
-          store={store}
-          pageId="projects"
-          onPageChange={vi.fn()}
-          viewer={{
-            id: "agent",
-            name: "Map agent",
-            initials: "MA",
-            color: "#8b5cf6",
-            kind: "agent",
-          }}
-          viewId="agent-overview"
-        />
-      </TooltipProvider>,
+      <ProjectMap
+        projects={[
+          {
+            id: "one",
+            name: "One",
+            path: "/work/one",
+            kind: "repository",
+            available: true,
+            trusted: true,
+          },
+        ]}
+        query=""
+        onQueryChange={vi.fn()}
+        onOpenProject={vi.fn()}
+        onOpenSettings={vi.fn()}
+        onAddFolder={vi.fn()}
+        store={store}
+        pageId="projects"
+        onPageChange={vi.fn()}
+        viewer={{
+          id: "agent",
+          name: "Map agent",
+          initials: "MA",
+          color: "#8b5cf6",
+          kind: "agent",
+        }}
+        viewId="agent-overview"
+      />,
     )
   })
 }

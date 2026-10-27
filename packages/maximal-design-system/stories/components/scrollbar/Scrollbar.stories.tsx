@@ -11,7 +11,7 @@ import {
 import './scrollbar-stories.css'
 
 const meta = {
-  title: 'Components/Scrollbar',
+  title: 'Design System/Components/Scrollbar',
   component: Scrollbar,
   globals: { shell: 'design-system' },
   parameters: { controls: { disable: true } },

@@ -3,7 +3,6 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { ProjectSearchResult } from '@maximal/project-catalog'
-import { TooltipProvider } from '@maximal/maximal-electron/renderer'
 import type { MaximalHost } from '../../shared/host'
 import { ProjectBrowser } from './ProjectBrowser'
 
@@ -93,16 +92,14 @@ async function renderBrowser({
   reactRoot = createRoot(container)
   await act(async () => {
     reactRoot?.render(
-      <TooltipProvider>
-        <ProjectBrowser
-          open={open}
-          onOpenChange={onOpenChange}
-          onOpenProject={onOpenProject}
-          onOpenSettings={onOpenSettings}
-          projectsApi={api}
-          embedded={embedded}
-        />
-      </TooltipProvider>,
+      <ProjectBrowser
+        open={open}
+        onOpenChange={onOpenChange}
+        onOpenProject={onOpenProject}
+        onOpenSettings={onOpenSettings}
+        projectsApi={api}
+        embedded={embedded}
+      />,
     )
   })
   return document.body

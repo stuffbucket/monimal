@@ -14,7 +14,7 @@ const DELETE_DESCRIPTION = 'This removes the project and everything in it. There
 const SAVE_DESCRIPTION = 'You have unsaved changes. Save them now, or discard them and continue.'
 
 const meta = {
-  title: 'Components/AlertDialog',
+  title: 'Design System/Components/AlertDialog',
   component: AlertDialog,
   args: {
     open: true,

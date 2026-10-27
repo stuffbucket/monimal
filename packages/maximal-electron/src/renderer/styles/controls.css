@@ -255,6 +255,10 @@ svg {
   outline: none;
 }
 
+.menu__item-label {
+  color: var(--maximal-color-text-default);
+}
+
 .menu__item-shortcut {
   color: var(--maximal-color-text-secondary);
   font-size: var(--text-xs);

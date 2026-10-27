@@ -1,4 +1,4 @@
-import { Button } from '@maximal/maximal-design-system'
+import { Button, StatusChip } from '@maximal/maximal-design-system'
 import { useState, type ReactElement } from 'react'
 
 import {
@@ -7,7 +7,6 @@ import {
   SettingsGroup,
   SettingsItem,
   SettingsSection,
-  StatusChip,
   type PartitionedSortableItem,
 } from '@maximal/maximal-electron/renderer'
 

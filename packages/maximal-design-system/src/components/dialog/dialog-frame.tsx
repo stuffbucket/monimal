@@ -1,6 +1,6 @@
-import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import type { ComponentPropsWithRef, ReactNode, RefObject } from 'react'
 
+import { BaseDialog } from '../../primitives/base-ui'
 import type { DataAttributes } from '../element-attributes'
 
 type DialogPopupProps = ComponentPropsWithRef<typeof BaseDialog.Popup>

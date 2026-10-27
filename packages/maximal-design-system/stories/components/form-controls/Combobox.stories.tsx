@@ -44,7 +44,7 @@ const groups = [
 ] as const
 
 const meta = {
-  title: 'Components/Combobox',
+  title: 'Design System/Components/Combobox',
   component: Combobox,
   globals: { shell: 'design-system' },
   args: {

@@ -7,8 +7,7 @@ import {
   SpatialCanvasProjectCard,
   SpatialCanvasScene,
   SpatialCanvasViewport,
-  TooltipProvider,
-} from "@maximal/maximal-electron/renderer"
+} from "@maximal/maximal-design-system"
 import {
   useCallback,
   useEffect,
@@ -609,205 +608,202 @@ export function ProjectMap({
   })
 
   return (
-    <TooltipProvider>
-      <SpatialCanvas testId="project-map">
-        <ProjectMapChrome
-          panelId={panelId}
-          query={query}
-          onQueryChange={onQueryChange}
-          projects={projects}
-          busy={busy}
-          onOpenProject={onOpenProject}
-          projectName={projectName}
-          onProjectRename={(name) => store.renameProject(name)}
-          pages={pages}
-          pageId={pageId}
-          onPageChange={onPageChange}
-          onAddPage={() => onPageChange(store.addPage().id)}
-          onPageRename={(id, name) => store.renamePage(id, name)}
-          onPageMove={(id, targetId) => store.movePage(id, targetId)}
-          presence={collaborators}
-          comments={comments}
-          {...(activeCommentId ? { activeCommentId } : {})}
-          onSelectComment={setActiveCommentId}
-          messages={messages}
-          commentsOpen={commentsOpen}
-          onCommentsOpenChange={setCommentsOpen}
-          chatOpen={chatOpen}
-          onChatOpenChange={setChatOpen}
-          onAddFolder={onAddFolder}
-          tools={PROJECT_MAP_TOOLS}
-          tool={tool}
-          onToolChange={setTool}
-          onOpenSettings={onOpenSettings}
-          {...(error ? { error } : {})}
-          zoom={camera.zoom}
-          onZoom={zoomAt}
-          onResetCamera={() => scheduleCamera(INITIAL_CAMERA)}
-          onToggleComment={toggleComment}
-          onDeleteComment={deleteComment}
-          onAddComment={(body) =>
-            updatePage((draft) => {
-              draft.comments.push({
-                id: `comment:${idPrefix}:${++nextId.current}`,
-                author: viewer.name,
-                authorId: viewer.id,
-                authorInitials: viewer.initials,
-                authorColor: viewer.color,
-                body,
-                createdAt: new Date().toISOString(),
-                x: (-camera.x + viewportSize.width / 2) / camera.zoom,
-                y: (-camera.y + viewportSize.height / 2) / camera.zoom,
-                replies: [],
-                resolved: false,
-              })
+    <SpatialCanvas data-testid="project-map">
+      <ProjectMapChrome
+        panelId={panelId}
+        query={query}
+        onQueryChange={onQueryChange}
+        projects={projects}
+        busy={busy}
+        onOpenProject={onOpenProject}
+        projectName={projectName}
+        onProjectRename={(name) => store.renameProject(name)}
+        pages={pages}
+        pageId={pageId}
+        onPageChange={onPageChange}
+        onAddPage={() => onPageChange(store.addPage().id)}
+        onPageRename={(id, name) => store.renamePage(id, name)}
+        onPageMove={(id, targetId) => store.movePage(id, targetId)}
+        presence={collaborators}
+        comments={comments}
+        {...(activeCommentId ? { activeCommentId } : {})}
+        onSelectComment={setActiveCommentId}
+        messages={messages}
+        commentsOpen={commentsOpen}
+        onCommentsOpenChange={setCommentsOpen}
+        chatOpen={chatOpen}
+        onChatOpenChange={setChatOpen}
+        onAddFolder={onAddFolder}
+        tools={PROJECT_MAP_TOOLS}
+        tool={tool}
+        onToolChange={setTool}
+        onOpenSettings={onOpenSettings}
+        {...(error ? { error } : {})}
+        zoom={camera.zoom}
+        onZoom={zoomAt}
+        onResetCamera={() => scheduleCamera(INITIAL_CAMERA)}
+        onToggleComment={toggleComment}
+        onDeleteComment={deleteComment}
+        onAddComment={(body) =>
+          updatePage((draft) => {
+            draft.comments.push({
+              id: `comment:${idPrefix}:${++nextId.current}`,
+              author: viewer.name,
+              authorId: viewer.id,
+              authorInitials: viewer.initials,
+              authorColor: viewer.color,
+              body,
+              createdAt: new Date().toISOString(),
+              x: (-camera.x + viewportSize.width / 2) / camera.zoom,
+              y: (-camera.y + viewportSize.height / 2) / camera.zoom,
+              replies: [],
+              resolved: false,
             })
-          }
-          onAddMessage={(body) =>
-            updatePage((draft) => {
-              draft.messages.push({
-                id: `message:${idPrefix}:${++nextId.current}`,
-                author: viewer.name,
-                body,
-              })
+          })
+        }
+        onAddMessage={(body) =>
+          updatePage((draft) => {
+            draft.messages.push({
+              id: `message:${idPrefix}:${++nextId.current}`,
+              author: viewer.name,
+              body,
             })
-          }
-        />
+          })
+        }
+      />
 
-        <SpatialCanvasViewport
-          ref={viewport}
-          camera={camera}
-          id={panelId}
-          tool={tool}
-          tabIndex={0}
-          role="tabpanel"
-          aria-label="Project map canvas"
-          onWheel={onWheel}
-          onPointerDown={beginCanvasPointer}
-          onPointerMove={movePointer}
-          onPointerUp={endPointer}
-          onPointerCancel={endPointer}
-          onPointerLeave={clearPointerPresence}
-          onKeyDown={onKeyDown}
-        >
-          <SpatialCanvasScene x={camera.x} y={camera.y} zoom={camera.zoom}>
-            <SpatialCanvasConnectorLayer lines={connectorLines} />
-            {visibleItems.map((item) => {
-              if (item.type === "connector") return null
-              const isSelected = selected.has(item.id)
-              if (item.type === "project") {
-                const disabled =
-                  busy || !item.project.available || !item.project.trusted
-                const meta =
-                  !item.project.trusted || !item.project.available ?
-                    `${item.project.kind}${
-                      !item.project.trusted ? " · Restricted mode" : ""
-                    }${!item.project.available ? " · missing" : ""}`
-                  : undefined
-                return (
-                  <SpatialCanvasProjectCard
-                    key={item.id}
-                    selected={isSelected}
-                    connectionMode={tool === "connector"}
-                    disabled={disabled}
-                    x={item.x}
-                    y={item.y}
-                    width={item.width}
-                    height={item.height}
-                    onPointerDown={(event) => beginItemPointer(event, item)}
-                    onDoubleClick={() => onOpenProject(item.project)}
-                    kind={item.project.kind}
-                    title={item.project.name}
-                    description={item.project.path}
-                    {...(meta ? { meta } : {})}
-                  />
-                )
-              }
+      <SpatialCanvasViewport
+        ref={viewport}
+        camera={camera}
+        id={panelId}
+        tool={tool}
+        tabIndex={0}
+        role="tabpanel"
+        aria-label="Project map canvas"
+        onWheel={onWheel}
+        onPointerDown={beginCanvasPointer}
+        onPointerMove={movePointer}
+        onPointerUp={endPointer}
+        onPointerCancel={endPointer}
+        onPointerLeave={clearPointerPresence}
+        onKeyDown={onKeyDown}
+      >
+        <SpatialCanvasScene x={camera.x} y={camera.y} zoom={camera.zoom}>
+          <SpatialCanvasConnectorLayer lines={connectorLines} />
+          {visibleItems.map((item) => {
+            if (item.type === "connector") return null
+            const isSelected = selected.has(item.id)
+            if (item.type === "project") {
+              const disabled =
+                busy || !item.project.available || !item.project.trusted
+              const meta =
+                !item.project.trusted || !item.project.available ?
+                  `${item.project.kind}${
+                    !item.project.trusted ? " · Restricted mode" : ""
+                  }${!item.project.available ? " · missing" : ""}`
+                : undefined
               return (
-                <SpatialCanvasItem
+                <SpatialCanvasProjectCard
                   key={item.id}
-                  kind={item.type}
-                  label={item.text}
                   selected={isSelected}
                   connectionMode={tool === "connector"}
+                  disabled={disabled}
                   x={item.x}
                   y={item.y}
                   width={item.width}
                   height={item.height}
                   onPointerDown={(event) => beginItemPointer(event, item)}
+                  onDoubleClick={() => onOpenProject(item.project)}
+                  kind={item.project.kind}
+                  title={item.project.name}
+                  description={item.project.path}
+                  {...(meta ? { meta } : {})}
                 />
               )
-            })}
-            {comments
-              .filter((comment) => !comment.resolved)
-              .map((comment) =>
-                (() => {
-                  const position = commentPosition(comment, itemById)
-                  return (
-                    <SpatialCanvasCommentPin
-                      key={comment.id}
-                      x={position.x}
-                      y={position.y}
-                      label={`Comment by ${comment.author}: ${comment.body}`}
-                      selected={comment.id === activeCommentId}
-                      onClick={() => {
-                        setActiveCommentId(comment.id)
-                        setReplyDraft("")
-                        setCommentsOpen(true)
-                      }}
-                    >
-                      {comment.authorInitials
-                        ?? commentInitials(comment.author)}
-                    </SpatialCanvasCommentPin>
-                  )
-                })(),
-              )}
-            <ProjectMapPresenceCursors
-              collaborators={collaborators}
-              viewId={viewId}
-            />
-            {marquee ?
-              <SpatialCanvasMarquee {...marquee} />
-            : null}
-          </SpatialCanvasScene>
-          <ProjectMapCommentPlacement
-            tool={tool}
-            cursor={cursor.current}
-            camera={camera}
-            color={viewer.color}
-            draft={
-              commentDraft ?
-                {
-                  ...commentDraft,
-                  ...commentPosition(commentDraft, itemById),
-                }
-              : undefined
             }
-            onDraftChange={setCommentDraft}
-            onSubmit={submitCommentDraft}
-            onCancel={() => setCommentDraft(undefined)}
+            return (
+              <SpatialCanvasItem
+                key={item.id}
+                kind={item.type}
+                label={item.text}
+                selected={isSelected}
+                connectionMode={tool === "connector"}
+                x={item.x}
+                y={item.y}
+                width={item.width}
+                height={item.height}
+                onPointerDown={(event) => beginItemPointer(event, item)}
+              />
+            )
+          })}
+          {comments
+            .filter((comment) => !comment.resolved)
+            .map((comment) =>
+              (() => {
+                const position = commentPosition(comment, itemById)
+                return (
+                  <SpatialCanvasCommentPin
+                    key={comment.id}
+                    x={position.x}
+                    y={position.y}
+                    label={`Comment by ${comment.author}: ${comment.body}`}
+                    selected={comment.id === activeCommentId}
+                    onClick={() => {
+                      setActiveCommentId(comment.id)
+                      setReplyDraft("")
+                      setCommentsOpen(true)
+                    }}
+                  >
+                    {comment.authorInitials ?? commentInitials(comment.author)}
+                  </SpatialCanvasCommentPin>
+                )
+              })(),
+            )}
+          <ProjectMapPresenceCursors
+            collaborators={collaborators}
+            viewId={viewId}
           />
-          {activeComment ?
-            <ProjectMapActiveComment
-              comment={activeComment}
-              position={commentPosition(activeComment, itemById)}
-              camera={camera}
-              viewportWidth={viewportSize.width}
-              viewportHeight={viewportSize.height}
-              viewer={viewer}
-              reply={replyDraft}
-              onReplyChange={setReplyDraft}
-              onSubmitReply={submitReply}
-              onToggleResolved={() => toggleComment(activeComment.id)}
-              onDelete={() => deleteComment(activeComment.id)}
-              onClose={() => {
-                setActiveCommentId(undefined)
-                setReplyDraft("")
-              }}
-            />
+          {marquee ?
+            <SpatialCanvasMarquee {...marquee} />
           : null}
-        </SpatialCanvasViewport>
-      </SpatialCanvas>
-    </TooltipProvider>
+        </SpatialCanvasScene>
+        <ProjectMapCommentPlacement
+          tool={tool}
+          cursor={cursor.current}
+          camera={camera}
+          color={viewer.color}
+          draft={
+            commentDraft ?
+              {
+                ...commentDraft,
+                ...commentPosition(commentDraft, itemById),
+              }
+            : undefined
+          }
+          onDraftChange={setCommentDraft}
+          onSubmit={submitCommentDraft}
+          onCancel={() => setCommentDraft(undefined)}
+        />
+        {activeComment ?
+          <ProjectMapActiveComment
+            comment={activeComment}
+            position={commentPosition(activeComment, itemById)}
+            camera={camera}
+            viewportWidth={viewportSize.width}
+            viewportHeight={viewportSize.height}
+            viewer={viewer}
+            reply={replyDraft}
+            onReplyChange={setReplyDraft}
+            onSubmitReply={submitReply}
+            onToggleResolved={() => toggleComment(activeComment.id)}
+            onDelete={() => deleteComment(activeComment.id)}
+            onClose={() => {
+              setActiveCommentId(undefined)
+              setReplyDraft("")
+            }}
+          />
+        : null}
+      </SpatialCanvasViewport>
+    </SpatialCanvas>
   )
 }

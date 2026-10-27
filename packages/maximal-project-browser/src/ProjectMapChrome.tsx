@@ -1,6 +1,7 @@
-import { Button, MenuItem, MenuRoot } from "@maximal/maximal-design-system"
 import {
-  Note,
+  Button,
+  MenuItem,
+  MenuRoot,
   SpatialCanvasAvatar,
   SpatialCanvasControlGroup,
   SpatialCanvasCorner,
@@ -12,7 +13,8 @@ import {
   SpatialCanvasToolButton,
   SpatialCanvasTopBar,
   SpatialCanvasZoomControls,
-} from "@maximal/maximal-electron/renderer"
+} from "@maximal/maximal-design-system"
+import { Note } from "@maximal/maximal-electron/renderer"
 import { useEffect, useState } from "react"
 
 import type {
@@ -219,9 +221,9 @@ function MapControls({ chrome }: { chrome: ProjectMapChromeProps }) {
       </SpatialCanvasControlGroup>
       {chrome.error ?
         <SpatialCanvasFloatingPanel label="Map error">
-          <Note status="failed" live="assertive">
+          <p role="alert" aria-live="assertive">
             {chrome.error}
-          </Note>
+          </p>
         </SpatialCanvasFloatingPanel>
       : null}
       <SpatialCanvasZoomControls

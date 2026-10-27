@@ -7,7 +7,7 @@ import {
   type ReactElement,
 } from 'react'
 
-import { SpatialCanvasSurface } from '@maximal/maximal-electron/renderer'
+import { SpatialCanvasSurface } from '@maximal/maximal-design-system'
 import {
   ProjectMap,
   createYProjectMapStore,
@@ -122,7 +122,7 @@ export function ProjectBrowser({
       onOpenChange={onOpenChange}
       title="Open project"
       description="Search local folders and repositories."
-      testId="project-browser"
+      data-testid="project-browser"
       embedded={embedded}
     >
       <ProjectMap

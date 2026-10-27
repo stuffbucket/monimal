@@ -16,14 +16,35 @@
 
 html,
 body,
-#storybook-root {
+#storybook-root,
+#storybook-docs {
   height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.sb-show-main.sb-main-centered {
+  align-items: flex-start;
+  overflow: auto;
+}
+
+.sb-show-main.sb-main-centered #storybook-root {
+  max-width: 100%;
+  max-height: none;
+}
+
+body,
+.docs-story {
+  /* The canvas, not the window chrome: a story is content on a surface. */
+  color: var(--maximal-color-text-default);
+  background: var(--maximal-color-bg-default);
+}
+
+.docs-story,
+.docs-story > :first-child {
   overflow: visible;
 }
 
 body {
-  /* The canvas, not the window chrome: a story is content on a surface. */
-  color: var(--maximal-color-text-default);
-  background: var(--maximal-color-bg-default);
   padding: var(--spacer-4);
 }

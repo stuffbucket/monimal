@@ -73,7 +73,7 @@ design** — this client supplies one. Surfaces MUST NOT hardcode colours.
 - Colour roles MUST be `brand`, `selected`, `disabled`, `component`,
   `assistive`, `danger`, `measure`, `warning`, `success`, `info` and
   `inverse`, and every role MUST define `bg-`, `text-`, `icon-` and `border-`.
-  The Storybook sheet is `Foundations/Color ramps/Roles`.
+  The Storybook sheet is `Design System/Foundations/Color ramps/Roles`.
 - `brand`, `component`, `assistive`, `danger`, `measure`, `warning` and
   `success` MUST fill `bg-{role}` with step 500 of their ramp in both modes.
 - `selected` MUST fill `bg-{role}` with `brand` 200 and `info` with `blue`
@@ -91,14 +91,14 @@ design** — this client supplies one. Surfaces MUST NOT hardcode colours.
   variants, MUST be the same in every theme and mode; text over user content
   MUST use them, chosen by whether the content is lighter than 50% lightness.
 - Text colour applications MUST be shown in Storybook under
-  `Foundations/Text colors`.
+  `Design System/Foundations/Text colors`.
 - `icon-default`, `icon-secondary` and `icon-tertiary` MUST alias the text
   colour of the same prominence; `icon-onlightcanvas` and `icon-ondarkcanvas`
   MUST equal their text counterparts.
 - Background colour applications MUST be shown in Storybook under
-  `Foundations/Background colors`.
+  `Design System/Foundations/Background colors`.
 - Border colour applications MUST be shown in Storybook under
-  `Foundations/Border colors`.
+  `Design System/Foundations/Border colors`.
 - `border-selected` MUST use the theme's brand ramp and reach 3:1 on the
   theme's normal surfaces.
 - `border-selected-strong` MUST alias `text-onselected` to remain readable
@@ -107,7 +107,7 @@ design** — this client supplies one. Surfaces MUST NOT hardcode colours.
   element's surface.
 - `border-{toolbar|menu}-strong` MUST reach 3:1 on the element's surface.
 - Icon colour applications MUST be shown in Storybook under
-  `Foundations/Icon colors`.
+  `Design System/Foundations/Icon colors`.
 - Lucide glyphs SHOULD take their size and stroke from `lucideStroke`
   (`@maximal/maximal-design-system/color/tools`): a 1px stroke, and 2px at
   48px and larger.

@@ -22,7 +22,7 @@ const items = [
 ] as const
 
 const meta = {
-  title: 'Components/Tabs',
+  title: 'Design System/Components/Tabs',
   component: Tabs,
   globals: { shell: 'design-system' },
   args: {

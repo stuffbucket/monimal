@@ -12,7 +12,7 @@ const options = [
 ] as const
 
 const meta = {
-  title: 'Components/RadioGroup',
+  title: 'Design System/Components/RadioGroup',
   component: RadioGroup,
   globals: { shell: 'design-system' },
   args: {

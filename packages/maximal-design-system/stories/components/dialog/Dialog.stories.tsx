@@ -7,7 +7,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Dialog } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Dialog',
+  title: 'Design System/Components/Dialog',
   component: Dialog,
   args: {
     open: false,
@@ -16,6 +16,13 @@ const meta = {
   },
   globals: {
     shell: 'design-system',
+  },
+  parameters: {
+    // Open modal stories portal to the document and lock body scroll, so each
+    // docs example renders in its own frame while the Closed trigger story stays inline.
+    docs: {
+      story: { inline: false, height: '320px' },
+    },
   },
   argTypes: {
     children: { table: { disable: true } },
@@ -68,6 +75,9 @@ function ConfirmDialog({
 }
 
 export const Closed: Story = {
+  parameters: {
+    docs: { story: { inline: true } },
+  },
   render: ({ title }) => <ConfirmDialog title={title} />,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Open dialog' })

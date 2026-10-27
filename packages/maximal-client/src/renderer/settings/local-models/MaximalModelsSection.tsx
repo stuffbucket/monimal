@@ -1,5 +1,6 @@
 import {
   Button,
+  CopyButton,
   Property,
   PropertyList,
   Switch,
@@ -9,7 +10,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
 import {
-  CopyButton,
   ModelCardGrid,
   Note,
   SettingsActions,

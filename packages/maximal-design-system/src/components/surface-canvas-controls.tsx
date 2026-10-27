@@ -1,4 +1,3 @@
-import { Menu } from '@base-ui/react/menu'
 import { useEffect, useRef, useState } from 'react'
 
 import {
@@ -6,6 +5,7 @@ import {
   EyeIcon,
   PlusIcon,
 } from '../icons'
+import { BaseMenu as Menu } from '../primitives/base-ui'
 import { Button, IconButton, ToggleButton } from '../primitives/button'
 import {
   CANVAS_ZOOM,

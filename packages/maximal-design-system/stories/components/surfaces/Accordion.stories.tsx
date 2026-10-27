@@ -18,7 +18,7 @@ const items = [
 ] as const
 
 const meta = {
-  title: 'Components/Accordion',
+  title: 'Design System/Components/Accordion',
   component: Accordion,
   globals: { shell: 'design-system' },
   args: {

@@ -184,8 +184,9 @@ function TextOnCanvas(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Text colors',
+  title: 'Design System/Foundations/Text colors',
   component: BasicText,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof BasicText>
 

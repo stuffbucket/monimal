@@ -7,7 +7,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { ToastProvider, useToastManager } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Toast',
+  title: 'Design System/Components/Toast',
   globals: { shell: 'design-system' },
 } satisfies Meta
 

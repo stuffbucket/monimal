@@ -93,8 +93,6 @@ focus rings, type, and optical details are not spacing increments.
 | `--shell-focus-ring-offset` | `2px` | Space between a control and its keyboard focus ring. |
 | `--shell-focus-ring-width` | `2px` | Keyboard focus ring width. |
 | `--shell-icon-prominent` | `24px` | A prominent navigation or feature glyph. |
-| `--shell-spatial-grid-radius` | `1px` | The spatial grid dot radius at 100% zoom. |
-| `--shell-spatial-grid-edge` | `0.25px` | The spatial grid dot's antialiased edge. |
 | `--shell-icon-size` | `16px` | The default Lucide glyph size. |
 | `--shell-icon-stroke` | `1.5` | The stroke weight of every Lucide glyph inside the shell. |
 | `--shell-icon-optical-folder-offset-y` | `0.5px` | Centers the Folder glyph's painted bounds in its slot. |

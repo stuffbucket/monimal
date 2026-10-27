@@ -1414,6 +1414,10 @@
   cursor: pointer;
 }
 
+.sb-shell .menu__item-label {
+  color: var(--maximal-color-text-default);
+}
+
 .sb-shell .menu__item-shortcut {
   color: var(--maximal-color-text-secondary);
   font-size: 11px;

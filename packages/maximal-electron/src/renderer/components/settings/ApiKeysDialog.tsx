@@ -1,3 +1,9 @@
+import {
+  CopyButton,
+  Property,
+  PropertyList,
+  TextInput,
+} from '@maximal/maximal-design-system/components';
 import { useComponentStyles } from '../../lib/component-styles.js';
 import { fill, useShellContent } from '../../lib/content.js';
 import { Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
@@ -10,10 +16,9 @@ import {
   type Endpoint,
 } from '../../lib/settings.js';
 import { Button, IconButton } from '../controls/Button.js';
-import { Field, FieldList, FormField, Switch, TextInput } from '../controls/Fields.js';
+import { Switch } from '../controls/Fields.js';
 import { EmptyState } from '../controls/Layout.js';
 import { Dialog } from '../controls/Overlays.js';
-import { CopyButton } from '../CopyButton.js';
 
 import { SETTINGS_STYLES, SettingsSection } from './SettingsPage.js';
 
@@ -49,7 +54,7 @@ function Secret({
   name: string;
   testId: string;
 }) {
-  const content = useShellContent().apiKeys;
+  const { apiKeys: content, chrome } = useShellContent();
   const [revealed, setRevealed] = useState(false);
 
   return (
@@ -66,7 +71,12 @@ function Secret({
       >
         {revealed ? <EyeOff size={16} /> : <Eye size={16} />}
       </IconButton>
-      <CopyButton text={value} about={name} testId={`${testId}-copy`} />
+      <CopyButton
+        text={value}
+        about={name}
+        label={chrome.copy}
+        copiedLabel={chrome.copied}
+      />
     </span>
   );
 }
@@ -184,7 +194,7 @@ export function ApiKeysDialog({
   useComponentStyles('settings-page', SETTINGS_STYLES);
   useComponentStyles('api-keys', API_KEYS_STYLES);
 
-  const content = useShellContent().apiKeys;
+  const { apiKeys: content, chrome } = useShellContent();
 
   const [draft, setDraft] = useState('');
   const [touched, setTouched] = useState(false);
@@ -216,8 +226,8 @@ export function ApiKeysDialog({
           as="h3"
           testId="api-keys-endpoint"
         >
-          <FieldList>
-            <Field
+          <PropertyList>
+            <Property
               label={content.baseUrl}
               value={
                 <>
@@ -225,14 +235,15 @@ export function ApiKeysDialog({
                   <CopyButton
                     text={endpoint.baseUrl}
                     about={content.baseUrlAbout}
-                    testId="endpoint-copy-url"
+                    label={chrome.copy}
+                    copiedLabel={chrome.copied}
                   />
                 </>
               }
             />
 
             {endpoint.key !== undefined && (
-              <Field
+              <Property
                 label={content.key}
                 value={
                   <Secret
@@ -245,13 +256,13 @@ export function ApiKeysDialog({
             )}
 
             {endpoint.routes.map((route) => (
-              <Field
+              <Property
                 key={route.path}
                 label={route.label}
                 value={`${route.method} ${route.path}`}
               />
             ))}
-          </FieldList>
+          </PropertyList>
         </SettingsSection>
       )}
 
@@ -302,21 +313,15 @@ export function ApiKeysDialog({
 
         {onAddClient && (
           <div className="settings__row settings__row--bottom">
-            <FormField
+            <TextInput
+              data-testid="client-new-label"
+              description={content.addHint}
+              error={error === undefined ? undefined : <span role="alert">{error}</span>}
               label={content.addLabel}
-              hint={content.addHint}
-              error={error}
-            >
-              {(field) => (
-                <TextInput
-                  {...field}
-                  value={draft}
-                  onChange={setDraft}
-                  placeholder={content.addPlaceholder}
-                  testId="client-new-label"
-                />
-              )}
-            </FormField>
+              onChange={(event) => setDraft(event.currentTarget.value)}
+              placeholder={content.addPlaceholder}
+              value={draft}
+            />
             <Button variant="primary" onClick={add} testId="client-add">
               {content.add}
             </Button>

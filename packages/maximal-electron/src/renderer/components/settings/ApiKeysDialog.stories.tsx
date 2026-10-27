@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@maximal/maximal-storybook';
 import { expect, userEvent, within } from '@maximal/maximal-storybook/test';
+import '@maximal/maximal-design-system/styles.css';
 
 import { LOREM_CONTENT } from '../../lib/content-lorem.js';
 import { ShellContentProvider } from '../../lib/content.js';
@@ -58,7 +59,12 @@ const meta = {
   title: 'Deprecated/ApiKeysDialog',
   component: KeysStory,
   args: { clients: SAMPLE_CLIENTS, withEndpoint: true },
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      story: { inline: false, height: '420px' },
+    },
+  },
 } satisfies Meta<typeof KeysStory>;
 
 export default meta;

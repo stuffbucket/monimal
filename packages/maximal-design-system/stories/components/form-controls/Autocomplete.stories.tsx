@@ -8,7 +8,7 @@ import { Autocomplete } from '@maximal/maximal-design-system/components'
 const items = ['Open project', 'Open settings', 'Open terminal']
 
 const meta = {
-  title: 'Components/Autocomplete',
+  title: 'Design System/Components/Autocomplete',
   component: Autocomplete,
   globals: { shell: 'design-system' },
   args: {

@@ -203,7 +203,11 @@
         "$value": { "value": 1, "unit": "px" },
         "$extensions": {
           "dev.maximal.design-token": {
-            "cssCustomProperties": ["--spatial-grid-radius", "--shell-spatial-grid-radius"]
+            "cssCustomProperties": [
+              "--icon-spatial-canvas-radius",
+              "--spatial-grid-radius",
+              "--shell-spatial-grid-radius"
+            ]
           }
         }
       },
@@ -212,7 +216,11 @@
         "$value": { "value": 0.25, "unit": "px" },
         "$extensions": {
           "dev.maximal.design-token": {
-            "cssCustomProperties": ["--spatial-grid-edge", "--shell-spatial-grid-edge"]
+            "cssCustomProperties": [
+              "--icon-spatial-canvas-edge",
+              "--spatial-grid-edge",
+              "--shell-spatial-grid-edge"
+            ]
           }
         }
       },
@@ -224,7 +232,10 @@
         },
         "$extensions": {
           "dev.maximal.design-token": {
-            "cssCustomProperties": ["--shell-spatial-grid-dot-light"]
+            "cssCustomProperties": [
+              "--icon-spatial-canvas-dot-light",
+              "--shell-spatial-grid-dot-light"
+            ]
           }
         }
       },
@@ -236,7 +247,10 @@
         },
         "$extensions": {
           "dev.maximal.design-token": {
-            "cssCustomProperties": ["--shell-spatial-grid-dot-dark"]
+            "cssCustomProperties": [
+              "--icon-spatial-canvas-dot-dark",
+              "--shell-spatial-grid-dot-dark"
+            ]
           }
         }
       },
@@ -248,7 +262,10 @@
         },
         "$extensions": {
           "dev.maximal.design-token": {
-            "cssCustomProperties": ["--shell-spatial-grid-background-light"]
+            "cssCustomProperties": [
+              "--icon-spatial-canvas-background-light",
+              "--shell-spatial-grid-background-light"
+            ]
           }
         }
       }

@@ -12,7 +12,7 @@ const options = [
 ] as const
 
 const meta = {
-  title: 'Components/ToggleGroup',
+  title: 'Design System/Components/ToggleGroup',
   component: ToggleGroup,
   globals: { shell: 'design-system' },
   args: {

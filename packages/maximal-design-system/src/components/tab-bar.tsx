@@ -1,7 +1,7 @@
-import { Tabs } from '@base-ui/react/tabs'
 import type { ReactNode } from 'react'
 
-import { Tab } from './tab'
+import { BaseTabs as Tabs } from '../primitives/base-ui'
+import { Tab } from '../primitives/tab'
 
 export interface TabBarItem {
   id: string

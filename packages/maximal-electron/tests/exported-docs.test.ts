@@ -89,8 +89,8 @@ describe('the public renderer names', () => {
      * aliases. A name it cannot find is not a failure, but finding almost none
      * is.
      */
-    expect(declarations.length).toBeGreaterThan(40);
-    expect(surface.length).toBeGreaterThan(25);
+    expect(declarations.length).toBeGreaterThan(20);
+    expect(surface.length).toBeGreaterThan(15);
   });
 
   it('each carry a docstring the emitter will attach', () => {

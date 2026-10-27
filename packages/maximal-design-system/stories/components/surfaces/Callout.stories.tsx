@@ -5,7 +5,7 @@ import '@maximal/maximal-design-system/styles.css'
 import { Callout } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/Callout',
+  title: 'Design System/Components/Callout',
   component: Callout,
   globals: { shell: 'design-system' },
   args: {

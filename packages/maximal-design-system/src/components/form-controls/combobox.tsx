@@ -1,10 +1,10 @@
-import {
-  Combobox as BaseCombobox,
-  type ComboboxRootChangeEventDetails,
-} from '@base-ui/react/combobox'
 import type { ComponentPropsWithRef, ReactNode, RefObject } from 'react'
 import { useId, useMemo, useState } from 'react'
 
+import {
+  BaseCombobox,
+  type ComboboxRootChangeEventDetails,
+} from '../../primitives/base-ui'
 import type { DataAttributes } from '../element-attributes'
 import { Menu, MenuItemContent } from '../overlays/menu'
 

@@ -7,7 +7,7 @@ import {
 } from '@maximal/maximal-design-system/components'
 
 const meta = {
-  title: 'Components/PropertyList',
+  title: 'Design System/Components/PropertyList',
   component: PropertyList,
   globals: { shell: 'design-system' },
   args: {

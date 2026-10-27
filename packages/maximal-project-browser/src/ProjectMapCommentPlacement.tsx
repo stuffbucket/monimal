@@ -1,7 +1,7 @@
 import {
   SpatialCanvasCommentAnchor,
   SpatialCanvasCommentCursor,
-} from "@maximal/maximal-electron/renderer"
+} from "@maximal/maximal-design-system"
 
 import type { ProjectMapTool } from "./model.ts"
 import type { Camera, Point } from "./view.ts"

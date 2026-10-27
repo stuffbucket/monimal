@@ -1,19 +1,25 @@
 .maximal-button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--height-row-standard);
   height: var(--height-row-standard);
   gap: var(--spacer-1);
+  margin: 0;
+  padding-block: 0;
   padding-inline: var(--spacer-3);
   color: var(--maximal-color-text-default);
   font: var(--body-medium-strong);
+  appearance: none;
   border: var(--border-width-thin) solid var(--maximal-color-border-strong);
   border-radius: var(--radius-medium);
   cursor: pointer;
 }
 
 .maximal-control-button {
+  box-sizing: border-box;
+  margin: 0;
   color: inherit;
   font: inherit;
   min-height: var(--height-control-compact);
@@ -97,6 +103,7 @@
 }
 
 .maximal-icon-button {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   width: var(--height-control-compact);
@@ -104,7 +111,11 @@
   flex: none;
   align-items: center;
   justify-content: center;
+  margin: 0;
+  padding: 0;
   color: var(--maximal-color-icon-secondary);
+  appearance: none;
+  background: transparent;
 }
 
 .maximal-icon-button[data-selected],

@@ -8,13 +8,15 @@ import {
   UserRound,
 } from 'lucide-react';
 import {
-  Avatar as DesignSystemAvatar,
   MenuGroup,
   MenuItem,
   MenuItemContent,
   MenuRoot,
 } from '@maximal/maximal-design-system/components';
-import { IconButton } from '@maximal/maximal-design-system/primitives';
+import {
+  Avatar as DesignSystemAvatar,
+  IconButton,
+} from '@maximal/maximal-design-system/primitives';
 import type { ComponentType } from 'react';
 
 import { initials, profileLabel, type Account } from '../lib/account.js';

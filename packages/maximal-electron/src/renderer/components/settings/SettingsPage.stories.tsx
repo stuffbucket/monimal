@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@maximal/maximal-storybook';
-import { expect, userEvent, within } from '@maximal/maximal-storybook/test';
 
 import { Button } from '../controls/Button.js';
-import { CopyButton } from '../CopyButton.js';
 
 import { SettingsPage, SettingsSection } from './SettingsPage.js';
 
@@ -44,19 +42,4 @@ export const Page: Story = {};
 /** A title and a body, with nothing else claiming the header. */
 export const Bare: Story = {
   args: { description: undefined, actions: undefined },
-};
-
-/** The tooltip confirms what happened without adding text beside the icon. */
-export const Copy: StoryObj = {
-  name: 'CopyButton',
-  render: () => <CopyButton text="http://127.0.0.1:4141" />,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const button = canvas.getByRole('button', { name: 'Copy' });
-
-    await userEvent.click(button);
-    // The clipboard itself is the browser's, and a headless run may refuse it.
-    // What this asserts is the confirmation, which is the part that is ours.
-    await expect(canvas.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
-  },
 };

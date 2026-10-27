@@ -1,7 +1,8 @@
+import { Field, TextInput } from '@maximal/maximal-design-system/components';
+import '@maximal/maximal-design-system/styles.css';
 import type { Meta, StoryObj } from '@maximal/maximal-storybook';
 import { expect, userEvent, within } from '@maximal/maximal-storybook/test';
 
-import { FormField, TextInput, Textarea } from '../controls/Fields.js';
 import { ScrollArea } from '../controls/ScrollArea.js';
 
 import {
@@ -25,33 +26,39 @@ function ProviderSettings() {
             description="Search and fetch through ollama.com using an API key."
             meta="Enabled"
           >
-            <FormField label="API key" hint="Provided by the environment until you save an override.">
-              {(control) => (
-                <TextInput {...control} value="" type="password" onChange={() => undefined} />
-              )}
-            </FormField>
+            <TextInput
+              description="Provided by the environment until you save an override."
+              label="API key"
+              onChange={() => undefined}
+              type="password"
+              value=""
+            />
           </SettingsDisclosure>
           <SettingsDisclosure
             title="Brokered model search"
             description="Broker search through a remotely served model."
             meta="Enabled"
           >
-            <FormField label="Model">
-              {(control) => (
-                <TextInput {...control} value="gpt-5.6-sol" onChange={() => undefined} />
-              )}
-            </FormField>
+            <TextInput
+              label="Model"
+              onChange={() => undefined}
+              value="gpt-5.6-sol"
+            />
           </SettingsDisclosure>
           <SettingsDisclosure
             title="DuckDuckGo fallback"
             description="No-key HTML search with direct HTTPS page fetching."
             meta="Disabled"
           >
-            <FormField label="Allowed domains" hint="One domain per line.">
-              {(control) => (
-                <Textarea {...control} value="" onChange={() => undefined} rows={4} />
-              )}
-            </FormField>
+            <Field
+              description="One domain per line."
+              label="Allowed domains"
+              textareaProps={{
+                onChange: () => undefined,
+                rows: 4,
+                value: '',
+              }}
+            />
           </SettingsDisclosure>
         </SettingsDisclosureList>
       </SettingsSection>
@@ -84,7 +91,9 @@ export const ProviderList: Story = {
     const input = canvas.getByLabelText('API key');
     await userEvent.tab();
     await expect(input).toHaveFocus();
-    await expect(getComputedStyle(input).boxShadow).not.toBe('none');
+    const group = input.closest<HTMLElement>('.maximal-text-input__group');
+    if (group === null) throw new Error('TextInput group was not rendered');
+    await expect(getComputedStyle(group).outlineStyle).toBe('solid');
     await expect(canvas.getAllByText('Enabled')).toHaveLength(2);
   },
 };

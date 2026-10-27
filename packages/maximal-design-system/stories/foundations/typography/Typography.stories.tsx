@@ -82,8 +82,9 @@ function Typography(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Typography',
+  title: 'Design System/Foundations/Typography',
   component: Typography,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Typography>
 

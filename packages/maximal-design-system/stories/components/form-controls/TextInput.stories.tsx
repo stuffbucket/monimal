@@ -7,7 +7,7 @@ import { SearchIcon } from '@maximal/maximal-design-system/icons'
 import '@maximal/maximal-design-system/styles.css'
 
 const meta = {
-  title: 'Components/TextInput',
+  title: 'Design System/Components/TextInput',
   component: TextInput,
   globals: { shell: 'design-system' },
   args: {

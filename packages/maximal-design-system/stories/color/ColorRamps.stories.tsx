@@ -245,8 +245,9 @@ function ColorRoles({ type }: { type: RoleType }): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Color ramps',
+  title: 'Design System/Foundations/Color ramps',
   component: ColorRamps,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ColorRamps>
 

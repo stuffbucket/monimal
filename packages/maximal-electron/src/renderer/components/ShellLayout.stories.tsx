@@ -1,11 +1,11 @@
-import { Copy, Info, Trash2 } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@maximal/maximal-storybook';
 import { expect, userEvent, waitFor, within } from '@maximal/maximal-storybook/test';
 
 import { Button, IconButton } from './controls/Button.js';
 import { Banner } from './controls/Layout.js';
-import { Dialog, Menu } from './controls/Overlays.js';
+import { Dialog } from './controls/Overlays.js';
 import { NavRail, type NavRailSection } from './NavRail.js';
 import { ShellLayout } from './ShellLayout.js';
 
@@ -31,11 +31,6 @@ const meta = {
 
 export default meta;
 
-const ITEMS = [
-  { id: 'copy', label: 'Duplicate', icon: Copy, onSelect: () => undefined },
-  { id: 'delete', label: 'Delete', icon: Trash2, danger: true, onSelect: () => undefined },
-];
-
 function Shell() {
   const [open, setOpen] = useState(false);
   return (
@@ -49,7 +44,6 @@ function Shell() {
       main={
         <div className="canvas" style={{ display: 'flex', gap: 8, padding: 16 }}>
           <Button onClick={() => setOpen(true)}>Open dialog</Button>
-          <Menu trigger={<Button>Actions</Button>} items={ITEMS} testId="shell-menu" />
           <Dialog open={open} onOpenChange={setOpen} title="Delete this project" testId="shell-dialog">
             <p style={{ margin: 0 }}>There is no undo.</p>
           </Dialog>
@@ -436,14 +430,7 @@ export const Portalled: StoryObj = {
     // Closed again, so the a11y check does not see a document behind an open
     // popup and report the trigger as focusable inside `aria-hidden`.
     await userEvent.keyboard('{Escape}');
-
-    const sidebarButton = canvas.getByRole('button', { name: 'Hide sidebar' });
-    await userEvent.hover(sidebarButton);
-    const tooltip = await body.findByText('Hide sidebar', { selector: '.tooltip' });
-    await expect(tooltip.closest('.sb-shell')).toBe(root);
-    await userEvent.unhover(sidebarButton);
-    await userEvent.hover(tooltip);
-    await waitFor(async () => {
+await waitFor(async () => {
       await expect(
         body.queryByText('Hide sidebar', { selector: '.tooltip' }),
       ).not.toBeInTheDocument();

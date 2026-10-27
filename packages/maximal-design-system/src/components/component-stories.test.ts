@@ -10,15 +10,32 @@ import * as utilitySubpath from '@maximal/maximal-design-system/utilities'
 import * as packageRoot from '../index'
 import * as componentBarrel from './index'
 
+const standalonePrimitives = [
+  'Avatar',
+  'Button',
+  'Checkbox',
+  'Icon',
+  'Radio',
+  'Separator',
+  'StatusChip',
+  'Switch',
+  'Tab',
+] as const
+
+const interactivePrimitives = [
+  'Button',
+  'Checkbox',
+  'Radio',
+  'Switch',
+  'Tab',
+] as const
+
 const standaloneComponents = [
   'Accordion',
   'AlertDialog',
   'Autocomplete',
-  'Avatar',
-  'Button',
   'Callout',
   'Card',
-  'Checkbox',
   'Collapsible',
   'Combobox',
   'ContextMenu',
@@ -26,20 +43,16 @@ const standaloneComponents = [
   'Dialog',
   'Field',
   'Fieldset',
-  'Icon',
   'Menu',
   'Menubar',
   'NumberInput',
   'Popover',
-  'Radio',
   'RadioGroup',
   'ScrollArea',
   'Scrollbar',
   'Select',
-  'Separator',
   'Slider',
-  'Switch',
-  'Tab',
+  'SpatialCanvas',
   'Tabs',
   'TextInput',
   'Toast',
@@ -53,10 +66,8 @@ const interactiveComponents = [
   'Accordion',
   'AlertDialog',
   'Autocomplete',
-  'Button',
   'Callout',
   'Card',
-  'Checkbox',
   'Collapsible',
   'Combobox',
   'ContextMenu',
@@ -67,14 +78,12 @@ const interactiveComponents = [
   'Menubar',
   'NumberInput',
   'Popover',
-  'Radio',
   'RadioGroup',
   'ScrollArea',
   'Scrollbar',
   'Select',
   'Slider',
-  'Switch',
-  'Tab',
+  'SpatialCanvas',
   'Tabs',
   'TextInput',
   'Toast',
@@ -84,84 +93,85 @@ const interactiveComponents = [
   'UnitValueInput',
 ] as const
 
-const workspaceShellStory = 'Spikes/Base UI/Workspace Shell'
-const iconStory = 'Foundations/Icons'
+const workspaceShellStory = 'Design System/Compositions/Workspace Shell'
+const iconStory = 'Design System/Foundations/Icons'
+const spatialCanvasStory = 'Design System/Components/SpatialCanvas'
 
 const publicRuntimeCatalog: Record<string, string | null> = {
-  Accordion: 'Components/Accordion',
+  Accordion: 'Design System/Components/Accordion',
   AiIcon: iconStory,
-  AlertDialog: 'Components/AlertDialog',
-  Autocomplete: 'Components/Autocomplete',
-  Avatar: 'Components/Avatar',
+  AlertDialog: 'Design System/Components/AlertDialog',
+  Autocomplete: 'Design System/Components/Autocomplete',
+  Avatar: 'Design System/Primitives/Avatar',
   BellIcon: iconStory,
-  Button: 'Components/Button',
-  Callout: 'Components/Callout',
+  Button: 'Design System/Primitives/Button',
+  Callout: 'Design System/Components/Callout',
   CanvasInspectorSections: workspaceShellStory,
   CanvasToolbar: workspaceShellStory,
-  Card: 'Components/Card',
-  Checkbox: 'Components/Checkbox',
+  Card: 'Design System/Components/Card',
+  Checkbox: 'Design System/Primitives/Checkbox',
   ChevronDownIcon: iconStory,
   CloseIcon: iconStory,
   CodeIcon: iconStory,
   CollaboratorPopover: workspaceShellStory,
   CommandIcon: iconStory,
   CommentIcon: iconStory,
-  Collapsible: 'Components/Collapsible',
-  Combobox: 'Components/Combobox',
+  Collapsible: 'Design System/Components/Collapsible',
+  Combobox: 'Design System/Components/Combobox',
   CompactControlCluster: workspaceShellStory,
   CompactControlGroup: workspaceShellStory,
   CompactProjectCluster: workspaceShellStory,
-  ContextMenu: 'Components/ContextMenu',
-  ControlButton: 'Components/Button',
-  CopyButton: 'Components/CopyButton',
+  ContextMenu: 'Design System/Components/ContextMenu',
+  ControlButton: 'Design System/Primitives/Button',
+  CopyButton: 'Design System/Components/CopyButton',
   DesignIcon: iconStory,
-  Dialog: 'Components/Dialog',
+  Dialog: 'Design System/Components/Dialog',
   EdgeResizer: workspaceShellStory,
   EyeIcon: iconStory,
-  Field: 'Components/Field',
-  Fieldset: 'Components/Fieldset',
+  Field: 'Design System/Components/Field',
+  Fieldset: 'Design System/Components/Fieldset',
   FolderIcon: iconStory,
   GridIcon: iconStory,
   HandIcon: iconStory,
   HelpIcon: iconStory,
   HomeIcon: iconStory,
-  Icon: 'Components/Icon',
-  IconButton: 'Components/Button',
-  InspectorPanel: 'Components/InspectorPanel',
+  Icon: 'Design System/Primitives/Icon',
+  IconButton: 'Design System/Primitives/Button',
+  InspectorPanel: 'Design System/Components/InspectorPanel',
   MaximalMarkIcon: iconStory,
   MaximizeIcon: iconStory,
-  Menu: 'Components/Menu',
-  MenuCheckboxItem: 'Components/Menu',
-  MenuFooter: 'Components/Menu',
-  MenuGroup: 'Components/Menu',
-  MenuItem: 'Components/Menu',
-  MenuItemContent: 'Components/Menu',
-  MenuRadioGroup: 'Components/Menu',
-  MenuRadioItem: 'Components/Menu',
-  MenuRoot: 'Components/Menu',
-  MenuSeparator: 'Components/Menu',
-  MenuSubmenu: 'Components/Menu',
-  Menubar: 'Components/Menubar',
+  Menu: 'Design System/Components/Menu',
+  MenuCheckboxItem: 'Design System/Components/Menu',
+  MenuFooter: 'Design System/Components/Menu',
+  MenuGroup: 'Design System/Components/Menu',
+  MenuItem: 'Design System/Components/Menu',
+  MenuItemContent: 'Design System/Components/Menu',
+  MenuRadioGroup: 'Design System/Components/Menu',
+  MenuRadioItem: 'Design System/Components/Menu',
+  MenuRoot: 'Design System/Components/Menu',
+  MenuSeparator: 'Design System/Components/Menu',
+  MenuSubmenu: 'Design System/Components/Menu',
+  Menubar: 'Design System/Components/Menubar',
   MinimizeIcon: iconStory,
   MoveIcon: iconStory,
-  NumberInput: 'Components/NumberInput',
+  NumberInput: 'Design System/Components/NumberInput',
   PageControls: workspaceShellStory,
   PenIcon: iconStory,
   PersonIcon: iconStory,
   PlayIcon: iconStory,
-  Popover: 'Components/Popover',
+  Popover: 'Design System/Components/Popover',
   PlusIcon: iconStory,
-  Property: 'Components/PropertyList',
-  PropertyList: 'Components/PropertyList',
+  Property: 'Design System/Components/PropertyList',
+  PropertyList: 'Design System/Components/PropertyList',
   ProjectDetails: workspaceShellStory,
   ProjectNavigation: workspaceShellStory,
-  Radio: 'Components/Radio',
-  RadioGroup: 'Components/RadioGroup',
-  ScrollArea: 'Components/ScrollArea',
-  Scrollbar: 'Components/Scrollbar',
+  Radio: 'Design System/Primitives/Radio',
+  RadioGroup: 'Design System/Components/RadioGroup',
+  ScrollArea: 'Design System/Components/ScrollArea',
+  Scrollbar: 'Design System/Components/Scrollbar',
   SearchIcon: iconStory,
-  Select: 'Components/Select',
-  Separator: 'Components/Separator',
+  Select: 'Design System/Components/Select',
+  Separator: 'Design System/Primitives/Separator',
   SectionIcon: iconStory,
   SettingsIcon: iconStory,
   ShellStatusControls: workspaceShellStory,
@@ -169,32 +179,62 @@ const publicRuntimeCatalog: Record<string, string | null> = {
   SidebarIcon: iconStory,
   SidebarSection: workspaceShellStory,
   SidebarSectionSplit: workspaceShellStory,
-  Slider: 'Components/Slider',
+  Slider: 'Design System/Components/Slider',
+  SpatialCanvas: spatialCanvasStory,
+  SpatialCanvasAvatar: spatialCanvasStory,
+  SpatialCanvasCommentAnchor: spatialCanvasStory,
+  SpatialCanvasCommentComposer: spatialCanvasStory,
+  SpatialCanvasCommentCursor: spatialCanvasStory,
+  SpatialCanvasCommentPin: spatialCanvasStory,
+  SpatialCanvasCommentThread: spatialCanvasStory,
+  SpatialCanvasCommentThreadCard: spatialCanvasStory,
+  SpatialCanvasConnectorLayer: spatialCanvasStory,
+  SpatialCanvasControlGroup: spatialCanvasStory,
+  SpatialCanvasCorner: spatialCanvasStory,
+  SpatialCanvasCursor: spatialCanvasStory,
+  SpatialCanvasCursorGlyph: spatialCanvasStory,
+  SpatialCanvasFloatingPanel: spatialCanvasStory,
+  SpatialCanvasHeaderAction: spatialCanvasStory,
+  SpatialCanvasItem: spatialCanvasStory,
+  SpatialCanvasMarquee: spatialCanvasStory,
+  SpatialCanvasPages: spatialCanvasStory,
+  SpatialCanvasPanelHeader: spatialCanvasStory,
+  SpatialCanvasPresence: spatialCanvasStory,
+  SpatialCanvasProjectCard: spatialCanvasStory,
+  SpatialCanvasScene: spatialCanvasStory,
+  SpatialCanvasSearchResult: spatialCanvasStory,
+  SpatialCanvasSearchResults: spatialCanvasStory,
+  SpatialCanvasSidePanel: spatialCanvasStory,
+  SpatialCanvasSurface: spatialCanvasStory,
+  SpatialCanvasToolButton: spatialCanvasStory,
+  SpatialCanvasTopBar: spatialCanvasStory,
+  SpatialCanvasViewport: spatialCanvasStory,
+  SpatialCanvasZoomControls: spatialCanvasStory,
   ShapesIcon: iconStory,
   StampIcon: iconStory,
   StickyIcon: iconStory,
-  StatusChip: 'Components/StatusChip',
-  SubmenuIndicator: 'Components/ContextMenu',
+  StatusChip: 'Design System/Primitives/StatusChip',
+  SubmenuIndicator: 'Design System/Components/ContextMenu',
   SurfaceCanvasCluster: workspaceShellStory,
-  Switch: 'Components/Switch',
-  Tab: 'Components/Tab',
+  Switch: 'Design System/Primitives/Switch',
+  Tab: 'Design System/Primitives/Tab',
   TabBar: workspaceShellStory,
   TabSearch: workspaceShellStory,
-  Tabs: 'Components/Tabs',
+  Tabs: 'Design System/Components/Tabs',
   TableIcon: iconStory,
   Terminal: workspaceShellStory,
   TextIcon: iconStory,
-  TextInput: 'Components/TextInput',
-  ToastProvider: 'Components/Toast',
-  ToastViewport: 'Components/Toast',
-  ToggleButton: 'Components/Button',
-  ToggleGroup: 'Components/ToggleGroup',
+  TextInput: 'Design System/Components/TextInput',
+  ToastProvider: 'Design System/Components/Toast',
+  ToastViewport: 'Design System/Components/Toast',
+  ToggleButton: 'Design System/Primitives/Button',
+  ToggleGroup: 'Design System/Components/ToggleGroup',
   ToggleSidebar: workspaceShellStory,
-  Toolbar: 'Components/Toolbar',
-  ToolbarButton: 'Components/Toolbar',
-  ToolbarGroup: 'Components/Toolbar',
-  Tooltip: 'Components/Tooltip',
-  UnitValueInput: 'Components/UnitValueInput',
+  Toolbar: 'Design System/Components/Toolbar',
+  ToolbarButton: 'Design System/Components/Toolbar',
+  ToolbarGroup: 'Design System/Components/Toolbar',
+  Tooltip: 'Design System/Components/Tooltip',
+  UnitValueInput: 'Design System/Components/UnitValueInput',
   WindowControls: workspaceShellStory,
   WidgetIcon: iconStory,
   WorkspaceShell: workspaceShellStory,
@@ -215,30 +255,50 @@ describe('component stories', () => {
     source: readFileSync(new URL(file, storyRoot), 'utf8'),
   }))
 
-  it.each(standaloneComponents)('%s owns a state-complete Storybook entry', (component) => {
+  it.each(standalonePrimitives)('%s owns a state-complete primitive Storybook entry', (primitive) => {
     const storyFile = storyFiles.find(
-      (file) => file.split('/').at(-1) === `${component}.stories.tsx`,
+      (file) =>
+        file.startsWith('primitives/')
+        && file.split('/').at(-1) === `${primitive}.stories.tsx`,
+    )
+
+    expect(storyFile).toBeDefined()
+    if (storyFile === undefined) throw new Error(`Missing ${primitive} stories`)
+
+    const story = readFileSync(new URL(storyFile, storyRoot), 'utf8')
+    expect(story).toContain(`title: 'Design System/Primitives/${primitive}'`)
+    expect(story.match(/^export const \w+:/gm)?.length ?? 0).toBeGreaterThan(1)
+  })
+
+  it.each(standaloneComponents)('%s owns a state-complete component Storybook entry', (component) => {
+    const storyFile = storyFiles.find(
+      (file) =>
+        file.startsWith('components/')
+        && file.split('/').at(-1) === `${component}.stories.tsx`,
     )
 
     expect(storyFile).toBeDefined()
     if (storyFile === undefined) throw new Error(`Missing ${component} stories`)
 
     const story = readFileSync(new URL(storyFile, storyRoot), 'utf8')
-    expect(story).toContain(`title: 'Components/${component}'`)
+    expect(story).toContain(`title: 'Design System/Components/${component}'`)
     expect(story.match(/^export const \w+:/gm)?.length ?? 0).toBeGreaterThan(1)
   })
 
-  it.each(interactiveComponents)('%s owns executable interaction evidence', (component) => {
-    const story = stories.find(
-      ({ file }) => file.split('/').at(-1) === `${component}.stories.tsx`,
-    )
+  it.each([...interactivePrimitives, ...interactiveComponents])(
+    '%s owns executable interaction evidence',
+    (component) => {
+      const story = stories.find(
+        ({ file }) => file.split('/').at(-1) === `${component}.stories.tsx`,
+      )
 
-    expect(story, `Missing ${component} stories`).toBeDefined()
-    expect(
-      story?.source,
-      `${component} needs a Storybook play function`,
-    ).toMatch(/\bplay:\s*async\b/)
-  })
+      expect(story, `Missing ${component} stories`).toBeDefined()
+      expect(
+        story?.source,
+        `${component} needs a Storybook play function`,
+      ).toMatch(/\bplay:\s*async\b/)
+    },
+  )
 
   it('classifies every public runtime UI export and links it to owned evidence', () => {
     const runtimeExports = [
@@ -247,7 +307,11 @@ describe('component stories', () => {
       ...Object.entries(iconSubpath),
       ...Object.entries(primitiveSubpath),
     ]
-      .filter(([, value]) => typeof value === 'function')
+      .filter(
+        ([, value]) =>
+          typeof value === 'function'
+          || (typeof value === 'object' && value !== null && '$$typeof' in value),
+      )
       .map(([name]) => name)
       .sort()
 

@@ -1,6 +1,6 @@
-import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog'
 import { useRef, type ComponentPropsWithRef, type ReactNode } from 'react'
 
+import { BaseAlertDialog } from '../../primitives/base-ui'
 import { Button } from '../../primitives/button'
 import {
   DialogFrame,

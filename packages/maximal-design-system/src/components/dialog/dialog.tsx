@@ -1,6 +1,6 @@
-import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 
+import { BaseDialog } from '../../primitives/base-ui'
 import {
   DialogFrame,
   type DialogFramePopupProps,

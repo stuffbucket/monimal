@@ -1,9 +1,10 @@
-import { Button, TextInput } from "@maximal/maximal-design-system"
 import {
+  Button,
   SpatialCanvasCommentThread,
   SpatialCanvasPanelHeader,
   SpatialCanvasSidePanel,
-} from "@maximal/maximal-electron/renderer"
+  TextInput,
+} from "@maximal/maximal-design-system"
 import { useState } from "react"
 
 import type { ProjectMapComment, ProjectMapMessage } from "./model.ts"

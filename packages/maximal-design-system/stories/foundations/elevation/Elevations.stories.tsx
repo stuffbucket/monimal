@@ -67,8 +67,9 @@ function Elevations(): ReactElement {
 }
 
 const meta = {
-  title: 'Foundations/Elevations',
+  title: 'Design System/Foundations/Elevations',
   component: Elevations,
+  globals: { shell: 'design-system' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Elevations>
 

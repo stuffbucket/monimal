@@ -21,7 +21,7 @@ import '@maximal/maximal-design-system/styles.css'
 import './menu-stories.css'
 
 const meta = {
-  title: 'Components/Menu',
+  title: 'Design System/Components/Menu',
   component: Menu,
   globals: { shell: 'design-system' },
 } satisfies Meta<typeof Menu>
@@ -61,7 +61,7 @@ export const Default: Story = {
 
 export const OnOffStates: Story = {
   render: () => (
-    <MenuRoot defaultOpen trigger={trigger}>
+    <MenuRoot defaultOpen modal={false} trigger={trigger}>
       <MenuCheckboxItem defaultChecked>Pixel preview</MenuCheckboxItem>
       <MenuCheckboxItem defaultChecked>Pixel grid</MenuCheckboxItem>
       <MenuCheckboxItem>Snap to pixel grid</MenuCheckboxItem>
@@ -74,7 +74,7 @@ export const OnOffStates: Story = {
 
 export const MultiSelect: Story = {
   render: () => (
-    <MenuRoot defaultOpen trigger={trigger}>
+    <MenuRoot defaultOpen modal={false} trigger={trigger}>
       <MenuGroup label="Teams">
         <MenuCheckboxItem
           defaultChecked
@@ -142,7 +142,7 @@ export const SearchLead: Story = {
 
 export const TrailVariations: Story = {
   render: () => (
-    <MenuRoot defaultOpen trigger={trigger}>
+    <MenuRoot defaultOpen modal={false} trigger={trigger}>
       <MenuItem trailing="24">NY Designer</MenuItem>
       <MenuItem trailing="53">SF Designer</MenuItem>
       <MenuSeparator />
@@ -183,7 +183,7 @@ export const TrailVariations: Story = {
 
 export const HeadersAndRadioStates: Story = {
   render: () => (
-    <MenuRoot defaultOpen trigger={trigger}>
+    <MenuRoot defaultOpen modal={false} trigger={trigger}>
       <MenuGroup label="Sort by">
         <MenuRadioGroup defaultValue="date">
           <MenuRadioItem value="date">Date</MenuRadioItem>
@@ -205,7 +205,7 @@ export const HeadersAndRadioStates: Story = {
 
 export const Overflow: Story = {
   render: () => (
-    <MenuRoot defaultOpen trigger={trigger}>
+    <MenuRoot defaultOpen modal={false} trigger={trigger}>
       {Array.from({ length: 40 }, (_, index) => (
         <MenuItem key={index}>Option {index + 1}</MenuItem>
       ))}
@@ -293,11 +293,11 @@ async function expectNestedRow(
 }
 
 export const LeadingRow: Story = {
-  render: () => <MenuRoot defaultOpen trigger={trigger}>{nestingRows}</MenuRoot>,
+  render: () => <MenuRoot defaultOpen modal={false} trigger={trigger}>{nestingRows}</MenuRoot>,
   play: async ({ canvasElement }) => expectNestedRow(canvasElement, '{Home}', 'Open'),
 }
 
 export const TrailingRow: Story = {
-  render: () => <MenuRoot defaultOpen trigger={trigger}>{nestingRows}</MenuRoot>,
+  render: () => <MenuRoot defaultOpen modal={false} trigger={trigger}>{nestingRows}</MenuRoot>,
   play: async ({ canvasElement }) => expectNestedRow(canvasElement, '{End}', 'Move to trash'),
 }

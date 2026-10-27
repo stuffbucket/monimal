@@ -93,14 +93,19 @@
 
 .maximal-checkbox,
 .maximal-radio {
+  box-sizing: border-box;
   display: inline-grid;
-  width: var(--icon-size-compact);
-  height: var(--icon-size-compact);
+  width: var(--icon-size-standard);
+  height: var(--icon-size-standard);
   flex: none;
   place-items: center;
+  margin: 0;
+  padding: 0;
   color: var(--maximal-color-text-onbrand);
+  appearance: none;
   background: var(--maximal-color-bg-secondary);
   border: var(--border-width-thin) solid var(--maximal-color-border-strong);
+  cursor: pointer;
 }
 
 .maximal-checkbox {
@@ -112,6 +117,7 @@
 }
 
 .maximal-checkbox[data-checked],
+.maximal-checkbox[data-indeterminate],
 .maximal-radio[data-checked] {
   background-color: var(--maximal-color-bg-brand);
   border-color: var(--maximal-color-border-brand);
@@ -135,14 +141,20 @@
 }
 
 .maximal-switch {
+  box-sizing: border-box;
   position: relative;
+  display: inline-flex;
   width: var(--height-row-heading);
   height: var(--height-control-compact);
   flex: none;
-  padding: var(--spacer-1);
+  align-items: center;
+  margin: 0;
+  padding: calc(var(--spacer-1) - var(--border-width-thin));
+  appearance: none;
   background: var(--maximal-color-bg-pressed);
   border: var(--border-width-thin) solid var(--maximal-color-border-default);
   border-radius: var(--radius-full);
+  cursor: pointer;
 }
 
 .maximal-switch[data-checked] {
@@ -152,8 +164,8 @@
 
 .maximal-switch__thumb {
   display: block;
-  width: var(--icon-size-compact);
-  height: var(--icon-size-compact);
+  width: var(--icon-size-standard);
+  height: var(--icon-size-standard);
   background: var(--maximal-color-bg-default);
   border-radius: var(--radius-full);
   box-shadow: var(--elevation-100);
@@ -848,6 +860,44 @@
   white-space: nowrap;
   background: var(--maximal-color-bg-pressed);
   border-radius: var(--radius-full);
+}
+
+.maximal-status-chip:is(
+  [data-status="ready"],
+  [data-status="active"],
+  [data-status="running"],
+  [data-status="brand"]
+) {
+  color: var(--maximal-color-text-brand);
+  background: var(--maximal-color-bg-selected-quiet);
+}
+
+.maximal-status-chip:is(
+  [data-status="done"],
+  [data-status="success"],
+  [data-status="completed"]
+) {
+  color: var(--maximal-color-text-success);
+  background: var(--maximal-color-bg-success-secondary);
+}
+
+.maximal-status-chip:is(
+  [data-status="warning"],
+  [data-status="blocked"],
+  [data-status="needs-approval"],
+  [data-status="pending"]
+) {
+  color: var(--maximal-color-text-warning);
+  background: var(--maximal-color-bg-warning-secondary);
+}
+
+.maximal-status-chip:is(
+  [data-status="error"],
+  [data-status="failed"],
+  [data-status="danger"]
+) {
+  color: var(--maximal-color-text-danger);
+  background: var(--maximal-color-bg-danger-secondary);
 }
 
 .maximal-inspector-panel {

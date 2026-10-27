@@ -55,18 +55,6 @@ last-tab protection.
 Document transfers MUST carry their consumer-owned snapshot in the optional
 `document` metadata rather than terminal session fields.
 
-## Spatial camera
-
-Consumers MUST pass the same world-to-viewport `camera` to
-`SpatialCanvasViewport` and the corresponding coordinates to `SpatialCanvasScene`.
-
-Hosts MAY override `--shell-spatial-grid-dot-light`,
-`--shell-spatial-grid-dot-dark`, and `--shell-spatial-grid-background-light`
-on their shell root to select the spatial canvas palette.
-
-`SpatialCanvasPages` MUST expose the current page title and Pages icon as one
-button that toggles the page picker through pointer, Enter, or Space activation.
-
 ## Why `dist/` is not committed
 
 Committing it would make workspace imports work without a build, and #70

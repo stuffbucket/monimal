@@ -51,7 +51,7 @@ function UnitValueState({
 }
 
 const meta = {
-  title: 'Components/UnitValueInput',
+  title: 'Design System/Components/UnitValueInput',
   component: UnitValueInput,
   globals: { shell: 'design-system' },
   args: {
