@@ -81,28 +81,24 @@ export const allowedAdhocStyles = new Map([
     { inlineAttributes: 2 },
   ],
   [
+    'packages/maximal-design-system/src/components/spatial-canvas/spatial-canvas-chrome.tsx',
+    { inlineAttributes: 1 },
+  ],
+  [
+    'packages/maximal-design-system/src/components/spatial-canvas/spatial-canvas-discussion.tsx',
+    { inlineAttributes: 4 },
+  ],
+  [
+    'packages/maximal-design-system/src/components/spatial-canvas/spatial-canvas.tsx',
+    { inlineAttributes: 8 },
+  ],
+  [
     'packages/maximal-electron/src/renderer/components/TabBar.tsx',
     { inlineAttributes: 1 },
   ],
   [
     'packages/maximal-electron/src/renderer/components/controls/EditableLabel.tsx',
     { inlineAttributes: 1 },
-  ],
-  [
-    'packages/maximal-electron/src/renderer/components/controls/Fields.tsx',
-    { inlineAttributes: 2 },
-  ],
-  [
-    'packages/maximal-electron/src/renderer/components/spatialcanvas/SpatialCanvas.tsx',
-    { inlineAttributes: 8 },
-  ],
-  [
-    'packages/maximal-electron/src/renderer/components/spatialcanvas/SpatialCanvasChrome.tsx',
-    { inlineAttributes: 1 },
-  ],
-  [
-    'packages/maximal-electron/src/renderer/components/spatialcanvas/SpatialCanvasDiscussion.tsx',
-    { inlineAttributes: 4 },
   ],
   [
     'packages/maximal-electron/src/renderer/lib/component-styles.ts',

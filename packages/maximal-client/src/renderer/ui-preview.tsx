@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client'
 
 import './theme'
 import './base'
+import '@maximal/maximal-design-system/tokens.css'
+import '@maximal/maximal-design-system/styles.css'
 import '@maximal/maximal-electron/renderer/styles.css'
 
 import type { ProjectSearchResult } from '@maximal/project-catalog'

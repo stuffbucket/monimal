@@ -18,7 +18,6 @@ import {
   useGuardedNavigation,
 } from '@maximal/maximal-client/renderer/unsaved-changes'
 
-import { UiModeStrip } from './UiModeStrip'
 import { WorkspaceTerminalLauncher } from './WorkspaceTerminalLauncher'
 import { CozyBackground } from './CozyBackground'
 import { useAppearancePreference } from './useAppearancePreference'
@@ -107,7 +106,7 @@ function AppContent(): ReactElement {
         reducedMotion={appearance?.reducedMotionEnabled === true}
         material={material.state ?? DEFAULT_MATERIAL_PREFERENCE}
       />
-      {detachedWindow || detachedProjects ? workspace : <UiModeStrip>{workspace}</UiModeStrip>}
+      {workspace}
       {/* Detached windows display transferred sessions; only the workspace launches new ones. */}
       {!detachedWindow && !detachedProjects && <WorkspaceTerminalLauncher terminalState={terminalTabsState} />}
       <ThirdPartyLicensesDialog />

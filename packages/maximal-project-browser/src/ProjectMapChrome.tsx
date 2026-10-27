@@ -14,7 +14,6 @@ import {
   SpatialCanvasTopBar,
   SpatialCanvasZoomControls,
 } from "@maximal/maximal-design-system"
-import { Note } from "@maximal/maximal-electron/renderer"
 import { useEffect, useState } from "react"
 
 import type {
@@ -299,7 +298,9 @@ export function ProjectMapChrome(chrome: ProjectMapChromeProps) {
           title="Share project map"
           onClose={() => setShareOpen(false)}
         >
-          <Note>Invite people, harnesses, and agents through the host.</Note>
+          <p className="maximal-field-description">
+            Invite people, harnesses, and agents through the host.
+          </p>
           <Button onClick={() => setShareOpen(false)}>Done</Button>
         </SpatialCanvasSidePanel>
       : null}

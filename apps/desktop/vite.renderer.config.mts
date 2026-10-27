@@ -49,8 +49,6 @@ export default defineConfig(({ command }) => ({
       input: {
         index: resolve(import.meta.dirname, 'src/renderer/index.html'),
         overlay: resolve(import.meta.dirname, 'src/renderer/overlay.html'),
-        'design-system': resolve(import.meta.dirname, 'src/renderer/design-system.html'),
-        spike: resolve(import.meta.dirname, 'src/renderer/spike.html'),
       },
     },
   },

@@ -3970,6 +3970,7 @@
           ],
           "customProperties": [],
           "selectors": [
+            ":is( .spatial-canvas__project-trigger",
             ":root .maximal-workspace-shell[data-fill]",
             ":root[data-platform=\"macos\"] .maximal-dialog",
             ":root[data-platform=\"macos\"] .maximal-workspace-shell",
@@ -4600,6 +4601,7 @@
             ".spatial-canvas__page-count-value",
             ".spatial-canvas__page-title",
             ".spatial-canvas__page-trigger",
+            ".spatial-canvas__page-trigger )[data-focused=\"true\"]",
             ".spatial-canvas__page-trigger:focus-visible",
             ".spatial-canvas__page-trigger:hover",
             ".spatial-canvas__page-trigger[aria-expanded=\"true\"]",
@@ -4635,10 +4637,10 @@
             ".spatial-canvas__scene",
             ".spatial-canvas__search-empty",
             ".spatial-canvas__search-result",
+            ".spatial-canvas__search-result ):focus-visible",
             ".spatial-canvas__search-result > span",
             ".spatial-canvas__search-result small",
             ".spatial-canvas__search-result strong",
-            ".spatial-canvas__search-result:disabled",
             ".spatial-canvas__search-result:focus-visible",
             ".spatial-canvas__search-result:hover:not(:disabled)",
             ".spatial-canvas__search-results",
@@ -4655,7 +4657,6 @@
             ".spatial-canvas__topbar",
             ".spatial-canvas__topbar .maximal-icon-button",
             ".spatial-canvas__topbar > *",
-            ".spatial-canvas__viewport",
             ".spatial-canvas__viewport:focus-visible",
             ".spatial-canvas__viewport:not([data-tool=\"select\"]):not([data-tool=\"hand\"]):not([data-tool=\"comment\"])",
             ".spatial-canvas__viewport[data-tool=\"comment\"]",
@@ -4688,7 +4689,8 @@
             "[data-variant=\"inverse\"]):hover:not([data-disabled])",
             "[role=\"tab\"]",
             "body",
-            "input)"
+            "input)",
+            "outline: var(--border-width-thin) solid var(--maximal-color-border-selected); outline-offset: calc(-1 * vardisabled"
           ]
         }
       },

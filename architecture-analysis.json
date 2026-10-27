@@ -159,8 +159,7 @@
       "root": "packages/maximal-project-browser",
       "dependsOn": [
         "@maximal/eslint-config",
-        "@maximal/maximal-design-system",
-        "@maximal/maximal-electron"
+        "@maximal/maximal-design-system"
       ],
       "cycleEdges": [],
       "duplicatePairs": []
@@ -406,7 +405,8 @@
     "deny": [
       {
         "from": [
-          "@maximal/maximal-harness"
+          "@maximal/maximal-harness",
+          "@maximal/maximal-project-browser"
         ],
         "to": [
           "@maximal/maximal-electron"
